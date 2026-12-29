@@ -6,7 +6,7 @@ import httpx
 from pydantic import BaseModel, Field
 
 from .config import MODEL_ID, Tournament
-from .gateway import OPENROUTER, Unavailable, fetch
+from .gateway import OPENROUTER, UnavailableError, fetch
 
 
 class Architecture(BaseModel):
@@ -44,14 +44,14 @@ class Entry(BaseModel):
     def validate_settings(self, rules: Tournament) -> None:
         limit = self.top_provider.max_completion_tokens
         if limit and rules.max_tokens > limit:
-            raise Unavailable(f"{self.id} output limit is {limit} tokens")
+            raise UnavailableError(f"{self.id} output limit is {limit} tokens")
         if rules.temperature is not None and "temperature" not in self.supported_parameters:
-            raise Unavailable(f"{self.id} does not advertise temperature control")
+            raise UnavailableError(f"{self.id} does not advertise temperature control")
         effort = rules.reasoning_effort
         if effort:
             levels = self.reasoning.supported_efforts if self.reasoning else None
             if "reasoning" not in self.supported_parameters or (levels and effort not in levels):
-                raise Unavailable(f"{self.id} does not support reasoning effort {effort}")
+                raise UnavailableError(f"{self.id} does not support reasoning effort {effort}")
 
 
 class Catalog(BaseModel):
@@ -75,10 +75,10 @@ def revisions(rules: Tournament) -> dict[str, str]:
     for player in rules.hosted:
         entry = available.get(player.model)
         if not entry:
-            raise Unavailable(f"Missing or incompatible OpenRouter ID: {player.model}")
+            raise UnavailableError(f"Missing or incompatible OpenRouter ID: {player.model}")
         entry.validate_settings(rules)
         if player.revision and entry.canonical_slug != player.revision:
-            raise Unavailable(
+            raise UnavailableError(
                 f"{player.model} revision changed to {entry.canonical_slug}. "
                 "Review the lineup before starting a new run."
             )
