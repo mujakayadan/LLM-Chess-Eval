@@ -26,5 +26,7 @@ jobs:
       - run: uv run --frozen ruff check .
       - run: uv run --frozen mypy --strict src
       - run: uv run --frozen pytest -q
+      - run: uv run --frozen chess-eval plan config/frontier.toml
       - run: uv run --frozen chess-eval run config/demo.toml --out results/demo
+      - run: uv run --frozen chess-eval run config/demo.toml --out results/demo --resume
       - run: uv build --no-sources

@@ -48,6 +48,13 @@ class Model(Record):
     name: Name
     kind: Literal["openrouter", "local"]
     model: str = Field(pattern=MODEL_ID)
+    revision: str | None = Field(default=None, pattern=MODEL_ID)
+
+    @model_validator(mode="after")
+    def validate_route(self) -> Self:
+        if self.kind == "local" and self.revision is not None:
+            raise ValueError("Only hosted entrants have OpenRouter revisions")
+        return self
 
 
 Player = Annotated[Bot | Model | Stockfish, Field(discriminator="kind")]
@@ -69,7 +76,13 @@ class Opening(Record):
         return board
 
 
+CLOCKS = {"untimed": (0, 0), "bullet": (60, 0), "blitz": (180, 2), "rapid": (600, 5)}
+Mode = Literal["untimed", "bullet", "blitz", "rapid"]
+
+
 class Tournament(Record):
+    mode: Mode = "untimed"
+    spend_limit_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     name: Name
     players: list[Player] = Field(min_length=2, max_length=32)
     openings: list[Opening] = Field(
@@ -80,10 +93,11 @@ class Tournament(Record):
     max_plies: int = Field(default=160, ge=1, le=600)
     attempts: int = Field(default=2, ge=1, le=5)
     show_legal_moves: bool = False
-    timeout_seconds: float = Field(default=30.0, gt=0, le=600)
+    timeout_seconds: float = Field(default=180.0, gt=0, le=600)
     requests_per_minute: int = Field(default=60, ge=1, le=6000)
-    max_tokens: int = Field(default=128, ge=8, le=16384)
-    temperature: float = Field(default=0.0, ge=0, le=2)
+    max_tokens: int = Field(default=8192, ge=8, le=131072)
+    temperature: float | None = Field(default=None, ge=0, le=2)
+    reasoning_effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
 
     @model_validator(mode="after")
     def validate_field(self) -> Self:
@@ -96,6 +110,25 @@ class Tournament(Record):
         if self.game_count > 5000 or self.game_count * self.max_plies > 500_000:
             raise ValueError("Split this field into smaller tournaments")
         return self
+
+    @property
+    def hosted(self) -> list[Model]:
+        return [p for p in self.players if isinstance(p, Model) and p.kind == "openrouter"]
+
+    def select(self, pair: list[str] | None, opening: str | None, mode: str | None = None) -> Self:
+        field = self.model_dump()
+        if mode is not None:
+            field["mode"] = mode
+        if pair:
+            selected = [p for p in self.players if p.name in pair]
+            if len(selected) != 2:
+                raise ValueError("Choose two different player names from the tournament")
+            field["players"] = [p.model_dump() for p in selected]
+        if opening:
+            field["openings"] = [o.model_dump() for o in self.openings if o.name == opening]
+            if not field["openings"]:
+                raise ValueError("Unknown opening name")
+        return type(self).model_validate(field)
 
     @property
     def game_count(self) -> int:

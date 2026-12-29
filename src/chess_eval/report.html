@@ -1,262 +1,145 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Chess Eval</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#152d29;--muted:#5f6c68;--line:#dedfd7;--paper:#f5f5ef;--green:#166148;--light:#d8efda}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header{background:var(--ink);color:white}
-.wrap{width:min(1220px,94%);margin:auto}
-nav,section,.row,.controls,.side,.brand{display:flex;align-items:center;gap:12px}
-nav,section,.row,.side{justify-content:space-between}
-nav{padding:16px 0}
-.brand{font-size:18px;font-weight:700;letter-spacing:-.6px}
-.logo{display:grid;grid-template-columns:repeat(3,8px);transform:rotate(-10deg)}
-.logo i{height:8px;background:#bddd92}.logo i:nth-child(even){background:#558570}
-a{color:inherit;text-underline-offset:4px}
-nav a{font-size:13px;margin-left:16px;color:#e0eddc}
-section{margin:30px 0 22px;flex-wrap:wrap}
-h1,h2,p{margin:0}
-h1{letter-spacing:-1.4px;font:normal clamp(28px,3.5vw,45px)/1.2 Georgia,serif}
-h2{font-size:18px;letter-spacing:-.4px}
-small,.label{font-size:12px;color:var(--muted)}
-.label{font-weight:700;text-transform:uppercase;letter-spacing:1.45px;color:var(--green);margin-bottom:6px}
-#progress{font-weight:650;color:var(--green);background:var(--light);border-radius:5px;padding:8px 12px}
-main{display:grid;grid-template-columns:minmax(345px, 42%) minmax(0,1fr);gap:22px;align-items:start}
-article{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-article+article{margin-top:18px}
-.side{font-weight:650;overflow-wrap:anywhere}
-.side span:before{display:inline-block;content:"";background:#1b302c;border:1px solid #1b302c;width:11px;height:11px;border-radius:50%;margin-right:8px}
-.side.white span:before{background:white}
-#board{aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);margin:12px 0;border-radius:4px;overflow:hidden}
-.square{display:grid;place-items:center;background:#ede6cd;color:#446657;position:relative}
-.dark{background:#749785;color:white}
-.mark{background:#edda83}.dark.mark{background:#c0b958}
-.square svg{width:87%;height:87%;position:absolute}
-.square b{position:absolute;font:600 10px system-ui;left:3px;top:1px}
-.square em{position:absolute;font:600 10px system-ui;bottom:1px;right:3px}
-button,select{cursor:pointer;background:#fff;color:inherit;border:1px solid #ccd2c9;padding:8px 10px;border-radius:6px;font:inherit}
-button:hover,select:hover{background:#ebf3e6}
-button:disabled{opacity:.38;cursor:default}
-.controls{margin-top:16px;justify-content:center;gap:6px}
-.controls button{min-width:40px;font-weight:600}
-#play{background:var(--ink);color:white;min-width:76px}
-input{width:100%;accent-color:var(--green);margin:15px 0 0}
-.scroll{overflow:auto;margin:10px 0}
-table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
-th{font-size:12px;color:var(--muted);font-weight:500}
-th,td{padding:11px 8px}
-td{border-top:1px solid #e8e9e4}
-th:first-child,td:first-child{text-align:left;padding-left:0}
-td:first-child{font-weight:600}
-td:last-child{color:var(--green);font-weight:750}
-td span{display:inline-block;width:25px;color:var(--muted);font:13px monospace}
-#summary,#meta{font-size:13px;color:var(--muted)}
-select{width:100%;margin:14px 0;font-weight:600;text-overflow:ellipsis}
-#result{background:var(--ink);color:#fff;border-radius:5px;padding:4px 10px;font-weight:bold}
-#moves{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 0;max-height:212px;overflow:auto}
-#moves button{border:0;padding:7px 4px;font:14px ui-monospace,monospace}
-#moves button span{color:#75847d;font-size:12px;margin-right:4px}
-#moves .book{color:#687770;background:#f4f5f1}
-#moves .active{background:var(--green);color:white}
-#moves .active span{color:white}
-details{font-size:13px;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:600}
-details p{margin-top:7px;overflow-wrap:anywhere}
-footer{padding:22px 0 36px;color:var(--muted);font-size:12px}
-@media(max-width:870px){main{grid-template-columns:1fr}.wrap{max-width:610px}section{margin:20px 0}article{padding:15px}nav a{margin-left:6px}#moves{max-height:160px}}
-@media(max-width:440px){#moves{grid-template-columns:repeat(3,1fr)}.controls button{min-width:33px;padding:6px}.brand{font-size:16px}.square b,.square em{font-size:8px}}
-</style>
-<header><nav class="wrap">
-<div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>Chess Eval</div>
-<div><a href="standings.csv" download>Standings CSV</a><a href="games.pgn" download>Games PGN</a></div>
-</nav></header>
-<div class="wrap">
-<section><div><div class="label">Paired round robin</div><h1 id="title"></h1></div><div id="progress"></div></section>
-<main>
-<article>
-<div class="side"><span id="black"></span><small id="top"></small></div>
-<div id="board" role="img"></div>
-<div class="side white"><span id="white"></span><small id="bottom"></small></div>
-<input type="range" min="0" id="slider" aria-label="Move position">
-<div class="controls">
-<button id="first" aria-label="First position">|‹</button><button id="prev" aria-label="Previous move">‹</button>
-<button id="play">Play</button>
-<button id="next" aria-label="Next move">›</button><button id="last" aria-label="Last position">›|</button>
-</div>
-</article>
-<div>
-<article>
-<div class="row"><h2>Standings</h2><small id="mode"></small></div>
-<div class="scroll"><table><thead><tr><th>Player</th><th>W</th><th>D</th><th>L</th><th>Forfeits</th><th title="Legal on the first attempt">First try</th><th>Points</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p id="summary"></p>
-<details><summary>Head-to-head results</summary>
-<select id="focus" aria-label="Compare player"></select>
-<div class="scroll"><table><thead><tr><th>Opponent</th><th>W</th><th>D</th><th>L</th><th>Points</th></tr></thead><tbody id="pairs"></tbody></table></div>
-</details>
-<details><summary>Players and rules</summary><div id="rules"></div></details>
-</article>
-<article>
-<div class="row"><h2>Game replay</h2><span id="result"></span></div>
-<select id="game" aria-label="Choose game"></select>
-<p id="meta"></p>
-<div id="moves"></div>
-</article>
-</div>
-</main>
-<footer>Use ← and → to step through moves. Shaded moves belong to the opening. Chess pieces by Cburnett via python-chess.</footer>
-</div>
-<!--pieces-->
-<script>
-"use strict";
-const {rules, total, rows, games} = /*data*/;
-const el = id => document.getElementById(id);
-const put = (id, value) => el(id).textContent = value;
-function append(parent, tag, value = "", cls = "") {
-  const child = document.createElement(tag);
-  child.className = cls;
-  child.textContent = value;
-  parent.append(child);
-  return child;
-}
-document.title = rules.name + " · Chess Eval";
-put("title", rules.name);
-put("progress", games.length + " / " + total + " games" + (games.length < total ? " · provisional" : " complete"));
-put("mode", rules.show_legal_moves ? "Legal moves supplied" : "Unassisted");
-const byName = new Map(rules.players.map(p => [p.name,p]));
-let rank = 0;
-rows.forEach((row,i) => {
-  if (!i || rows[i-1].points !== row.points) rank = i+1;
-  const tr = append(el("rows"), "tr");
-  const name = append(tr, "td");
-  append(name, "span", rank);
-  name.append(row.name);
-  const legal = row.turns ? Math.round(1000*row.first_legal/row.turns)/10+"%" : "—";
-  for (const v of [row.wins,row.draws,row.losses,row.forfeits,legal,row.points]) append(tr,"td",v);
-  const player = byName.get(row.name);
-  const spec = player.model || (player.kind === "stockfish" ? "skill " + player.skill + ", " + player.nodes + " nodes" : "");
-  const metrics = [row.invalid+" invalid / "+row.attempts+" attempts"];
-  if(row.mean_ms !== null) metrics.push(row.mean_ms+" ms avg");
-  if(row.reported) metrics.push(row.tokens+" tokens ("+row.reported+" responses)");
-  append(el("rules"), "p", [row.name,player.kind,spec].filter(Boolean).join(" · "));
-  append(el("rules"), "small", metrics.join(" · "));
-});
-append(el("rules"), "p", [rules.max_plies+" plies after opening",rules.attempts+" attempts per turn","seed "+rules.seed,"temperature "+rules.temperature].join(" · "));
-const pairs = new Map(rows.map(row => [row.name, new Map()]));
-function record(name, opponent, won, draw) {
-  const opponents = pairs.get(name);
-  if (!opponents.has(opponent)) opponents.set(opponent, {wins:0,draws:0,losses:0});
-  const result = opponents.get(opponent);
-  if (draw) result.draws++;
-  else if (won) result.wins++;
-  else result.losses++;
-}
-for (const g of games) {
-  record(g.white,g.black,g.result === "1-0",g.result === "1/2-1/2");
-  record(g.black,g.white,g.result === "0-1",g.result === "1/2-1/2");
-}
-for (const row of rows) append(el("focus"),"option",row.name).value = row.name;
-function compare() {
-  const list = el("pairs");
-  list.replaceChildren();
-  const opponents = pairs.get(el("focus").value);
-  for (const row of rows) {
-    if (!opponents.has(row.name)) continue;
-    const {wins,draws,losses} = opponents.get(row.name);
-    const tr = append(list,"tr");
-    for (const value of [row.name,wins,draws,losses,wins+draws/2]) append(tr,"td",value);
-  }
-  if (!opponents.size) append(append(list,"tr"),"td","No completed games");
-}
-el("focus").onchange = compare;
-compare();
-const count = reason => games.filter(g => g.reason === reason).length;
-const otherDraws = games.filter(g => g.result === "1/2-1/2" && g.reason !== "ply_limit").length;
-const tally = (n, label) => n+" "+label+(n === 1 ? "" : "s");
-put("summary", [
-  tally(count("checkmate"), "checkmate"),
-  tally(count("ply_limit"), "draw")+" at the ply limit",
-  tally(otherDraws, "other draw"),
-  tally(count("forfeit"), "forfeit")
-].join(" · "));
-const score = game => game.result === "1/2-1/2" ? "½–½" : game.result;
-games.forEach(g => append(el("game"),"option","#"+g.number+"   "+g.white+" vs "+g.black+"   ·   "+score(g)));
-let game, ply, timer;
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  put("play","Play");
-}
-function show(index) {
-  const last = game.moves.length - 1;
-  ply = Math.max(0,Math.min(last,index));
-  const [move,san,position] = game.moves[ply];
-  el("slider").value = ply;
-  el("first").disabled = el("prev").disabled = ply === 0;
-  el("next").disabled = el("last").disabled = ply === last;
-  el("play").disabled = last === 0;
-  if (ply === last) stop();
-  put("top", ply+" / "+last+" plies");
-  put("bottom", ply === last ? game.reason.replaceAll("_"," ") : (ply%2 ? "Black" : "White")+" to move");
-  const board = el("board");
-  board.replaceChildren();
-  board.setAttribute("aria-label","Position after "+(san || "setup")+", "+position);
-  const squares = position.replace(/[1-8]/g,n=>" ".repeat(Number(n))).replaceAll("/","");
-  Array.from(squares).forEach((piece,i) => {
-    const file = "abcdefgh"[i%8], rank = 8-Math.floor(i/8);
-    const cls = ((rank+i)%2 ? " dark" : "") + (move.includes(file+rank) ? " mark" : "");
-    const cell = append(board,"div","","square"+cls);
-    if(piece !== " ") cell.append(el("piece-"+piece).content.cloneNode(true));
-    if(i%8 === 0) append(cell,"b",rank);
-    if(rank === 1) append(cell,"em",file);
-  });
-  const list = el("moves");
-  list.querySelector(".active")?.classList.remove("active");
-  const selected = list.children[ply-1];
-  if (selected) {
-    selected.classList.add("active");
-    list.scrollTop = selected.offsetTop - list.firstChild.offsetTop - list.clientHeight/2 + 20;
-  } else list.scrollTop = 0;
-}
-function selectGame() {
-  stop();
-  game = games[el("game").selectedIndex];
-  put("black",game.black);
-  put("white",game.white);
-  put("result",score(game));
-  put("meta",game.opening+" · "+game.reason.replaceAll("_"," ")+" · "+(game.moves.length-1)+" plies");
-  el("slider").max = game.moves.length-1;
-  el("moves").replaceChildren();
-  game.moves.forEach(([,san],i) => {
-    if(!i) return;
-    const btn = append(el("moves"),"button","",i<=game.start ? "book" : "");
-    if(i%2) append(btn,"span",Math.ceil(i/2)+".");
-    btn.append(san);
-    btn.onclick = () => seek(i);
-  });
-  show(game.start);
-}
-function seek(i){ stop(); show(i); }
-el("game").onchange = selectGame;
-el("slider").oninput = event => seek(Number(event.target.value));
-el("first").onclick = () => seek(0);
-el("last").onclick = () => seek(game.moves.length-1);
-el("prev").onclick = () => seek(ply-1);
-el("next").onclick = () => seek(ply+1);
-el("play").onclick = () => {
-  if(timer) return stop();
-  if(ply === game.moves.length-1) show(0);
-  put("play","Pause");
-  timer = setInterval(()=>show(ply+1),650);
-};
-document.addEventListener("keydown",event => {
-  if(event.target.matches("input, select")) return;
-  if(event.key === "ArrowRight") seek(ply+1);
-  if(event.key === "ArrowLeft") seek(ply-1);
-});
-selectGame();
-</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>Chess Eval</title>
+  <style>
+    /*style*/
+  </style>
+  <header>
+    <nav>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M6 29h21v-3H6zm1-5h19C26 11 23 4 12 2l1 5-9 9 3 5 8-4-2 3z"
+          />
+          <circle cx="13" cy="11" r="1.3" fill="#17191a" /></svg
+        >Chess Eval
+      </div>
+      <div class="links">
+        <a href="games.pgn" download>Games PGN ↓</a
+        ><a href="standings.csv" download>Standings CSV ↓</a>
+      </div>
+    </nav>
+  </header>
+  <section class="title">
+    <div>
+      <h1 id="title"></h1>
+      <div id="subtitle"></div>
+    </div>
+    <div id="progress"></div>
+  </section>
+  <main>
+    <section id="arena">
+      <div class="player" id="north"><i></i><b></b><small></small><time></time></div>
+      <div id="board" role="img"></div>
+      <div class="player" id="south"><i></i><b></b><small></small><time></time></div>
+      <div class="controls">
+        <button id="flip" title="Flip board (F)" aria-label="Flip board"></button>
+        <button id="first" title="First position (Home)" aria-label="First position"></button>
+        <button id="prev" title="Previous move (←)" aria-label="Previous move"></button>
+        <button id="play" title="Play or pause (Space)" aria-label="Play"></button>
+        <button id="next" title="Next move (→)" aria-label="Next move"></button>
+        <button id="last" title="Last position (End)" aria-label="Last position"></button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1500">½×</option>
+          <option value="750" selected>1×</option>
+          <option value="375">2×</option>
+          <option value="190">4×</option>
+        </select>
+      </div>
+    </section>
+    <aside>
+      <div class="tabs">
+        <button data-page="movesPage" class="active">Moves</button
+        ><button data-page="gamesPage">Games</button
+        ><button data-page="tablePage">Standings</button>
+      </div>
+      <div id="movesPage" class="page">
+        <div class="bar">
+          <button id="previousGame" aria-label="Previous game">‹</button>
+          <select id="game" aria-label="Choose game"></select>
+          <button id="nextGame" aria-label="Next game">›</button>
+        </div>
+        <div class="meta">
+          <div><b id="opening"></b><small id="outcome"></small></div>
+          <strong id="score"></strong>
+        </div>
+        <div class="movegrid" id="legend"><span>#</span><span>White</span><span>Black</span></div>
+        <div id="moves" class="movegrid"></div>
+        <div class="foot">
+          <div class="between"><b>Move time</b><small id="latency"></small></div>
+          <div id="chart" aria-label="Move durations"></div>
+          <input type="range" id="slider" min="0" aria-label="Seek to ply" />
+          <div class="between">
+            <span id="status" aria-live="polite"></span><button id="fen">Copy FEN</button>
+          </div>
+        </div>
+      </div>
+      <div id="gamesPage" class="page" hidden>
+        <div class="bar">
+          <input
+            id="search"
+            type="search"
+            placeholder="Filter player, opening or result"
+            aria-label="Filter games"
+          />
+        </div>
+        <div id="games"></div>
+      </div>
+      <div id="tablePage" class="page" hidden>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th title="Legal on first attempt">Legal</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="summary"></p>
+        <h3>Head-to-head</h3>
+        <select id="focus" aria-label="Compare player"></select>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Opponent</th>
+                <th>W</th>
+                <th>D</th>
+                <th>L</th>
+                <th>Pts</th>
+              </tr>
+            </thead>
+            <tbody id="pairs"></tbody>
+          </table>
+        </div>
+        <h3>Players &amp; rules</h3>
+        <div id="rules"></div>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <span
+      >← → Step &nbsp; · &nbsp; Space Play &nbsp; · &nbsp; F Flip &nbsp; · &nbsp; Right-drag to
+      draw</span
+    ><span>Pieces by Cburnett via python-chess</span>
+  </footer>
+  <!--pieces-->
+  <script>
+    "use strict";
+    const tournament = /*data*/;
+    /*script*/
+  </script>
 </html>

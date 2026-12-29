@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from chess_eval.config import Bot, Opening, Tournament, schedule
 from chess_eval.game import play, replay, valid_move
-from chess_eval.gateway import Reply
+from chess_eval.gateway import Reply, Trace
 from chess_eval.scores import standings
 
 FIELD = [Bot(name="North", kind="checks"), Bot(name="South", kind="random")]
@@ -22,7 +22,7 @@ def script(*moves):
     sequence = iter(moves)
 
     async def choose(board, attempt):
-        return Reply(next(sequence), tokens=10)
+        return Reply(next(sequence), trace=Trace(tokens=10))
 
     return choose
 
@@ -110,3 +110,14 @@ def test_black_to_move_after_opening():
 def test_automatic_repetition():
     game = match(tournament(), script(*(["g1f3", "f3g1"] * 4)), script(*(["g8f6", "f6g8"] * 4)))
     assert (game.reason, game.result) == ("fivefold_repetition", "1/2-1/2")
+
+
+def test_truncated_completion_counts_against_budget():
+    async def truncated(board, attempt):
+        return Reply("e2e4", trace=Trace(truncated=True))
+
+    rules = tournament(attempts=1)
+    game = match(rules, truncated, script())
+    assert game.reason == "forfeit" and game.result == "0-1"
+    loser = standings(rules, [game])[1]
+    assert loser.truncated == loser.invalid == 1

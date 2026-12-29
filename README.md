@@ -1,6 +1,6 @@
 # LLM Chess Eval
 
-Run a paired round robin between language models, Stockfish and seeded chess bots. Each opponent pair plays the same opening twice with colors reversed. The offline report lets you inspect standings, compare opponents and replay every game.
+Benchmark language models in color-balanced chess tournaments. Play through one OpenRouter key, run local models or compare against Stockfish and seeded bots. Each pairing plays the same opening with both colors. Inspect every move, clock and result in an offline browser viewer.
 
 ## Quick start with uv
 
@@ -13,39 +13,51 @@ uv run --frozen chess-eval run config/demo.toml --out results/demo
 
 Open `results/demo/index.html` to see the standings and replay games. [The demo](config/demo.toml) plays 12 games with three bots and two openings. It needs no model credentials or engine.
 
-## Benchmark hosted models with one OpenRouter key
+## Benchmark frontier models with OpenRouter
 
-The [hosted tournament](config/models.toml) pairs GPT-4o mini, Gemini Flash Lite and a greedy bot. All hosted players share one **`OPENROUTER_API_KEY`** and one rate limit. The prefix in a model ID selects the model family on OpenRouter.
+| Tournament | Field and format | Maximum model requests |
+| --- | --- | ---: |
+| [Bullet Cup](config/bullet.toml) | GPT-6.3 Astra, Claude Opus 5.6 and Gemini 4 Carbon. Six games from the initial position, 1+0, low reasoning, 40 plies per game. | 240 |
+| [Frontier Chess](config/frontier.toml) | Adds Grok 4.7, GLM 5.4, Qwen4 Max and Kimi K3.1 Pro. 126 untimed games across three openings, high reasoning, 160 plies per game. | 20,160 |
 
-### Find models and check the schedule
+Both fields allow one attempt per turn without a legal-move list. The short cup measures response speed and move validity under a clock. Use longer games and several openings to study playing strength.
+
+### Check the field and schedule
 
 ```sh
 uv run --frozen chess-eval models gemini
-uv run --frozen chess-eval plan config/models.toml --check-models
+uv run --frozen chess-eval plan config/bullet.toml --check-models
+uv run --frozen chess-eval plan config/frontier.toml --pair "GPT-6.3 Astra" "Claude Opus 5.6" --opening Sicilian --mode blitz
 ```
 
-`models` lists IDs from the [public OpenRouter catalog](https://openrouter.ai/models) that accept text, produce text only and advertise `temperature` and `max_tokens`. Omit the search term to list all matches. The optional `--check-models` flag checks hosted IDs against one public catalog response before printing the schedule. Both commands work without a key and send no prompts. Catalog presence does not guarantee account access or routing availability.
+`models` prints routable IDs and canonical revisions from the [OpenRouter catalog](https://openrouter.ai/models), newest first. Omit the filter to see all compatible entries. `plan` works offline. Add `--check-models` to verify revisions, advertised parameters and output limits without a key or inference. The runner checks the catalog before hosted play and records the resolved revisions. Provider availability and routing can still vary.
 
-Use `uv run --frozen chess-eval plan config/models.toml` for an offline preview. The example schedules six games with a ceiling of 800 model requests including retries.
+Use `--pair`, `--opening` and `--mode` on either `plan` or `run`. For a custom field, copy the TOML to `config/local.toml` and edit the players. Use the two columns from `models` for `model` and `revision`. A revision mismatch stops the run.
 
-### Play the matches
+### Play the cup
 
-Create an [OpenRouter key](https://openrouter.ai/settings/keys) and set `OPENROUTER_API_KEY` in your environment or the ignored `.env` at the repository root. Environment values take precedence. [The environment template](.env.example) also lists the optional Stockfish path.
-
-**Hosted inference can incur charges.** Review the schedule and pricing first. Each request includes the position and move history. The output token limit does not bound input charges.
+Set **`OPENROUTER_API_KEY`** in the environment or the ignored `.env` at the repository root. Environment values take precedence. See the [environment template](.env.example) and [OpenRouter key settings](https://openrouter.ai/settings/keys). Keep credentials out of tournament files.
 
 ```sh
-uv run --frozen chess-eval run config/models.toml --out results/models
+uv run --frozen chess-eval run config/bullet.toml --out results/bullet
 ```
 
-Open `results/models/index.html` for the results. To change the lineup, copy the tournament file to `config/local.toml`, edit the player blocks and use that path for both `plan` and `run`. Use versioned IDs when available. Keep secrets out of TOML and player names.
+For a dedicated ignored environment file, use `uv run --frozen --env-file .env.tournament chess-eval run config/bullet.toml --out results/frontier-bullet`.
 
-```toml
-[[players]]
-name = "GPT-4o mini"
-kind = "openrouter"
-model = "openai/gpt-4o-mini"
-```
+**Hosted inference costs money.** Check pricing and set a provider-side key limit. Bullet stops before the next hosted request once reported costs reach $5. The last request can exceed that threshold. Missing cost data stops a budgeted run. Frontier has no spending limit by default. Add `--max-requests 10` to pause after ten hosted calls per invocation. A pause exits nonzero and keeps the saved attempts for `--resume`.
+
+## Clocks and replay
+
+| Mode | Initial time per side | Increment per accepted move |
+| --- | ---: | ---: |
+| `bullet` | 1 minute | 0 s |
+| `blitz` | 3 minutes | 2 s |
+| `rapid` | 10 minutes | 5 s |
+| `untimed` | Unlimited | — |
+
+Each response uses the player's clock, including invalid attempts and network latency. Rate-limit waits and opening moves are free. A reply at or beyond zero loses on time before the move is played. If the opponent has insufficient mating material, the game is drawn. A request timeout interrupts the run without awarding points.
+
+Open the output directory's **`index.html`**. Choose **Games** to search for a player, opening or result. In **Moves**, click a move or a time bar, drag the slider, or press **← / →** to step, **Home / End** to jump, **Space** to play and **F** to flip. Right-drag to draw arrows, right-click to circle a square and left-click to clear. Copy the position with **Copy FEN**. **Standings** includes head-to-head results, response times, usage and tournament rules.
 
 ## Player configuration
 
@@ -53,14 +65,14 @@ Each `[[players]]` entry needs a unique `name` and a `kind`. Names start with an
 
 | Kind | Extra fields | Connection or policy |
 | --- | --- | --- |
-| `openrouter` | `model` | OpenRouter chat completions with `OPENROUTER_API_KEY` |
+| `openrouter` | `model`, optional `revision` | OpenRouter chat completions with `OPENROUTER_API_KEY` |
 | `local` | `model` | OpenAI-compatible server at `http://127.0.0.1:11434/v1/chat/completions` without authentication |
 | `stockfish` | `skill` from 0 to 20, optional `nodes` (10,000) | Set `STOCKFISH_PATH` to a trusted [Stockfish executable](https://stockfishchess.org/download/). Each game gets a fresh process. |
 | `random` | — | Uniform legal move |
 | `greedy` | — | Prioritizes mate, then immediate material gain |
 | `checks` | — | Prioritizes mate, then check, then immediate material gain |
 
-Model endpoints must accept a system message, `temperature` and `max_tokens`, and return chat completions with text content. Models requiring different request parameters need a compatible endpoint. Provider routing, model availability and sampling can vary between runs.
+Model endpoints must accept system and user messages and `max_tokens`, then return a text chat completion. Set `temperature` only for models that support it. Hosted reasoning settings apply to the whole OpenRouter field.
 
 ### A local model against Stockfish
 
@@ -106,12 +118,15 @@ Set these tournament options before the first TOML table.
 | `max_plies` | 160 | Half-moves after the opening, 1–600. A game still in progress at the cap is a draw. |
 | `attempts` | 2 | Total attempts per turn, 1–5, including the first response |
 | `show_legal_moves` | false | Adds a sorted list of legal UCI moves to each model prompt |
-| `timeout_seconds` | 30 | Deadline per model request or engine operation |
+| `mode` | `untimed` | Tournament clock, overridable with `--mode` |
+| `spend_limit_usd` | unset | Positive threshold for cumulative reported OpenRouter costs across resumes |
+| `timeout_seconds` | 180 | Deadline per model request or engine operation |
 | `requests_per_minute` | 60 | Evenly spaces requests across entrants sharing a provider kind in one run |
-| `temperature` | 0 | Sampling temperature from 0 to 2 |
-| `max_tokens` | 128 | Output token budget per request, 8–16,384 |
+| `temperature` | unset | Optional sampling temperature from 0 to 2 |
+| `reasoning_effort` | unset | Hosted reasoning level, one of `low`, `medium`, `high`, `xhigh`, `max` |
+| `max_tokens` | 8,192 | Output tokens per request including reasoning, 8–131,072 |
 
-**Move policy.** Every model gets the side to move, FEN and complete UCI history. A response must contain exactly one legal lowercase UCI move such as `e2e4`, `e1g1` or `a7a8q`, allowing surrounding whitespace. An invalid response triggers another attempt with a reminder. Exhausting the turn budget forfeits the game. No substitute move is played.
+**Move policy.** Every model gets the side to move, FEN and complete UCI history. A response must contain exactly one legal lowercase UCI move such as `e2e4`, `e1g1` or `a7a8q`, allowing surrounding whitespace. An invalid or truncated response triggers another attempt with a reminder. Exhausting the turn budget forfeits the game. No substitute move is played.
 
 **Scoring.** A win earns 1 point, a draw ½ and a loss 0. Equal scores share rank, with names ordered alphabetically. Automatic chess outcomes take priority over the ply cap. Claimable draws are not claimed. Timeouts, provider errors, invalid response envelopes and engine failures stop the run with a nonzero exit code. The unfinished game awards no points.
 
@@ -125,17 +140,18 @@ Use a new output directory for each run. To continue after interruption, use the
 uv run --frozen chess-eval run config/demo.toml --out results/demo --resume
 ```
 
-Each completed game is saved atomically. Resume checks the rules, Python and chess versions, benchmark source fingerprint and engine digest, then replays each saved game to verify legality and results. Missing games start from their opening. Requests from interrupted games can be billed again. Resuming a complete run regenerates its reports. Only one writer can use a directory at a time.
+Each completed game is saved atomically. Repeat the original selection and clock options on resume. The runner checks rules, Python and chess versions, source fingerprint and engine digest, then replays the saved games and pending attempts. Incomplete hosted runs also check catalog revisions. A request interrupted before its response is saved may be billed again. Resuming a completed tournament regenerates the reports offline. Only one writer can use a directory at a time.
 
 | File | Contents |
 | --- | --- |
-| `manifest.json` | UTC start time, resolved configuration and fingerprints |
-| `game-NNNN.json` | Fixture, result, termination and each attempt's player, UCI move (null for invalid), milliseconds and reported tokens |
-| `standings.csv` | Points, W/D/L, forfeits, first legal replies, turns, invalid replies, attempt count, legal percentage, timing and token totals |
-| `games.pgn` | Completed games with opening moves, colors and termination tags |
+| `manifest.json` | UTC start time, rules, resolved model revisions and fingerprints |
+| `pending-NNNN.jsonl` | Attempt journal for a game involving a model, cleared after the completed game is saved |
+| `game-NNNN.json` | Fixture, result, termination and attempts with player, UCI (null for invalid), latency, truncation and reported model, provider, usage and cost |
+| `standings.csv` | Points, W/D/L, forfeits, time losses, legality, timing, token counts, truncation and costs with reporting coverage |
+| `games.pgn` | Opening, colors, termination, time control, elapsed move times and remaining clocks for timed games |
 | `index.html` | Self-contained replay, standings, head-to-head records and rules. Keep the CSV and PGN beside it for download links. |
 
-The viewer reports `first_legal / turns`. CSV `legal_percent` counts all attempts including retries. Mean response time excludes provider pacing. Token totals cover only the `reported` responses with usage data. Raw model replies and credentials are excluded. A partial report includes completed games only.
+The viewer reports first-try legality (`first_legal / turns`). CSV `legal_percent` counts all attempts including retries. Legal replies can arrive too late to be played. Mean response time excludes rate-limit waits. The move chart sums retries per played move. The final clock also reflects any unsuccessful last turn. Usage totals include only replies with the corresponding data. Reports include completed games only. Raw replies, reasoning text and credentials are excluded.
 
 ## Development
 
