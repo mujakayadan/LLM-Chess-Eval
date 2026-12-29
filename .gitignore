@@ -17,4 +17,3 @@ dist/
 /results/
 /stockfish/
 /config/local.toml
-/litellm_models.json

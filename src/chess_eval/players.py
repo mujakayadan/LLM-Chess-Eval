@@ -16,8 +16,9 @@ from .gateway import Gateway, Reply, Unavailable
 Choose = Callable[[chess.Board, int], Awaitable[Reply]]
 
 
-def baseline(bot: Bot, rng: random.Random) -> Choose:
+def baseline(bot: Bot, seed: str) -> Choose:
     async def choose(board: chess.Board, attempt: int) -> Reply:
+        rng = random.Random(f"{seed}/{board.ply()}")
         moves = sorted(board.legal_moves, key=chess.Move.uci)
         if bot.kind == "random":
             return Reply(rng.choice(moves).uci())
@@ -86,4 +87,4 @@ async def connect(player: Player, gateway: Gateway, seed: str) -> AsyncIterator[
 
         yield query
     else:
-        yield baseline(player, random.Random(seed))
+        yield baseline(player, seed)

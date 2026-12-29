@@ -57,7 +57,7 @@ def test_two_models_play_with_isolated_credentials(monkeypatch):
 
     game = asyncio.run(run())
     assert [a.uci for a in game.attempts] == ["e2e4", "e7e5"]
-    assert [a.tokens for a in game.attempts] == [15, 15]
+    assert [a.trace.tokens for a in game.attempts] == [15, 15]
     assert "placeholder" not in game.model_dump_json()
 
 
@@ -67,6 +67,7 @@ def test_two_models_play_with_isolated_credentials(monkeypatch):
         (429, {}),
         (401, {}),
         (500, {}),
+        (200, {"choices": [{"finish_reason": "error", "message": {"content": None}}]}),
         (200, {"choices": []}),
         (200, {"choices": [{"error": {"message": "internal"}, "message": {"content": None}}]}),
     ],
