@@ -2,6 +2,12 @@
 
 Benchmark language models in color-balanced chess tournaments. Play through one OpenRouter key, run local models or compare against Stockfish and seeded bots. Each pairing plays the same opening with both colors. Inspect every move, clock and result in an offline browser viewer.
 
+## Rapid chess study
+
+[Choosing a move in rapid chess](paper/main.pdf) compares 450 played moves across six 10+5 games. All 454 replies were legal, but four arrived after the clock expired. The paper reports move quality separately from tournament points.
+
+The [LaTeX source](paper/main.tex) uses the [bibliography](paper/refs.bib) and [figures](paper/figures/) in `paper/`. Build it with ops-latex using pdfLaTeX and Biber. To regenerate the evaluation plots offline from the included data once the locked dependencies are installed, run `uv run --locked --script paper/figures/plot.py`.
+
 ## Quick start with uv
 
 [uv](https://docs.astral.sh/uv/) reads Python 3.13 from [`.python-version`](.python-version) for local runs and CI. From the repository root, install the locked dependencies and play a complete offline tournament.
