@@ -1,0 +1,39 @@
+[project]
+name = "llm-chess-eval"
+version = "0.1.0"
+description = "Paired chess tournaments for language models"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "chess==2.1.0",
+    "filelock==4.7.0",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "python-dotenv==1.2.5",
+]
+
+[project.scripts]
+chess-eval = "chess_eval.cli:main"
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "chess_eval"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ASYNC"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+]

@@ -1,0 +1,23 @@
+name = "Baseline Invitational"
+seed = 42
+max_plies = 160
+
+[[players]]
+name = "Greedy"
+kind = "greedy"
+
+[[players]]
+name = "Check hunter"
+kind = "checks"
+
+[[players]]
+name = "Random"
+kind = "random"
+
+[[openings]]
+name = "Italian Game"
+moves = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4"]
+
+[[openings]]
+name = "Queen's Gambit"
+moves = ["d2d4", "d7d5", "c2c4"]
