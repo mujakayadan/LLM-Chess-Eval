@@ -10,7 +10,7 @@ from filelock import FileLock, Timeout
 
 from chess_eval.cli import preview, run
 from chess_eval.config import Tournament
-from chess_eval.gateway import Unavailable
+from chess_eval.gateway import UnavailableError
 from chess_eval.tournament import prepare, run_games
 
 
@@ -27,7 +27,7 @@ def test_plan_needs_no_keys_and_counts_all_attempts(capsys, monkeypatch):
 
 def test_preflight_before_starting_paid_run(tmp_path, monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    with pytest.raises(Unavailable, match="OPENROUTER_API_KEY"):
+    with pytest.raises(UnavailableError, match="OPENROUTER_API_KEY"):
         run(Tournament.load(Path("config/frontier.toml")), tmp_path / "models", False)
     assert not (tmp_path / "models").exists()
 
@@ -72,14 +72,14 @@ def test_resume_rejects_concurrent_writer(tmp_path, rules):
 
 def test_failure_leaves_no_scored_game(tmp_path, monkeypatch):
     async def unavailable(*args):
-        raise Unavailable("provider offline")
+        raise UnavailableError("provider offline")
 
     monkeypatch.setattr("chess_eval.gateway.Gateway.query", unavailable)
     monkeypatch.setenv("OPENROUTER_API_KEY", "placeholder")
     rules = Tournament.load(Path("config/frontier.toml"))
     monkeypatch.setattr("chess_eval.tournament.revisions", lambda rules: {})
     _, saved = prepare(rules, tmp_path / "run", False)
-    with pytest.raises(Unavailable):
+    with pytest.raises(UnavailableError):
         asyncio.run(run_games(rules, tmp_path / "run", saved))
     assert not saved
     assert not list((tmp_path / "run").glob("game-*.json"))
@@ -140,7 +140,7 @@ def test_hosted_pause_and_resume_without_duplicate_requests(tmp_path, monkeypatc
 
     monkeypatch.setattr(httpx.AsyncClient, "send", send)
     directory = tmp_path / "match"
-    with pytest.raises(Unavailable, match="Request limit"):
+    with pytest.raises(UnavailableError, match="Request limit"):
         run(rules, directory, False, max_requests=1)
     journal = directory / "pending-0001.jsonl"
     assert journal.is_file() and len(sent) == 1

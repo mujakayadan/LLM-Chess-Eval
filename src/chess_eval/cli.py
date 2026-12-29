@@ -10,7 +10,7 @@ from filelock import FileLock, Timeout
 
 from .catalog import catalog, revisions
 from .config import CLOCKS, Model, Tournament, schedule
-from .gateway import Unavailable
+from .gateway import UnavailableError
 from .report import export
 from .scores import standings
 from .tournament import prepare, run_games
@@ -101,7 +101,7 @@ def main() -> int:
     except FileExistsError:
         print("Output exists. Choose another --out or use --resume.", file=sys.stderr)
         return 1
-    except (OSError, ValueError, Unavailable) as exc:
+    except (OSError, ValueError, UnavailableError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0

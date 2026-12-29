@@ -4,10 +4,10 @@ Benchmark language models in color-balanced chess tournaments. Play through one 
 
 ## Quick start with uv
 
-Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked dependencies and play a complete offline tournament.
+[uv](https://docs.astral.sh/uv/) reads Python 3.13 from [`.python-version`](.python-version) for local runs and CI. From the repository root, install the locked dependencies and play a complete offline tournament.
 
 ```sh
-uv sync --frozen
+uv sync --locked
 uv run --frozen chess-eval run config/demo.toml --out results/demo
 ```
 
@@ -155,16 +155,17 @@ The viewer reports first-try legality (`first_legal / turns`). CSV `legal_percen
 
 ## Development
 
+Run the checks on a feature branch. The commit hook protects `main`, `dev`, `qa` and `staging`.
+
 ```sh
-uv lock --check
-uv sync --frozen
-uv run --frozen ruff format --check .
-uv run --frozen ruff check .
-uv run --frozen mypy --strict src
+uv sync --locked
+uv run --frozen prek run --all-files
 uv run --frozen pytest -q
 uv build --no-sources
 ```
 
-Tests use simulated chat responses and a simulated UCI engine. CI also plays the offline tournament. The package lives in [src/chess_eval](src/chess_eval) and the test suite in [tests](tests).
+Run `uv run --frozen prek install` to enable the commit and push hooks in your checkout. The checks use Ruff for formatting and linting, `ty` for types and pytest for tests. The test suite uses simulated chat responses and a simulated UCI engine. CI also plays and resumes the offline tournament.
+
+The typed package lives in [src/chess_eval](src/chess_eval) and the test suite in [tests](tests).
 
 [Project license](LICENSE.md) · [python-chess](https://github.com/niklasf/python-chess) supplies chess rules, PGN support and the SVG pieces by Cburnett. Stockfish is installed separately.

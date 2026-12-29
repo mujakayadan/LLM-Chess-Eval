@@ -16,7 +16,7 @@ LOCAL = "http://127.0.0.1:11434/v1/chat/completions"
 SYSTEM = "Play chess. Return exactly one legal move in lowercase UCI, e.g. e2e4 or a7a8q."
 
 
-class Unavailable(Exception):
+class UnavailableError(Exception):
     """A player could not be queried. Safe to show without raw provider data."""
 
 
@@ -80,7 +80,9 @@ def api_key(model: Model) -> str | None:
         return None
     value = os.getenv("OPENROUTER_API_KEY", "").strip()
     if not value or not value.isascii() or any(c.isspace() or not c.isprintable() for c in value):
-        raise Unavailable("Set OPENROUTER_API_KEY in the environment or .env for hosted models")
+        raise UnavailableError(
+            "Set OPENROUTER_API_KEY in the environment or .env for hosted models"
+        )
     return value
 
 
@@ -98,19 +100,19 @@ async def fetch[Response: BaseModel](
             try:
                 response.raise_for_status()
                 if response.headers.get("Content-Encoding", "identity") != "identity":
-                    raise Unavailable(f"{label} returned an unsupported encoding")
+                    raise UnavailableError(f"{label} returned an unsupported encoding")
                 body = bytearray()
                 async for chunk in response.aiter_bytes():
                     if len(body) + len(chunk) > max_bytes:
-                        raise Unavailable(f"{label} response too large")
+                        raise UnavailableError(f"{label} response too large")
                     body.extend(chunk)
                 return schema.model_validate_json(body, strict=True)
             finally:
                 await response.aclose()
     except httpx.HTTPStatusError as exc:
-        raise Unavailable(f"{label} returned HTTP {exc.response.status_code}") from None
+        raise UnavailableError(f"{label} returned HTTP {exc.response.status_code}") from None
     except (httpx.HTTPError, TimeoutError, ValidationError) as exc:
-        raise Unavailable(f"{label} request failed ({type(exc).__name__})") from None
+        raise UnavailableError(f"{label} request failed ({type(exc).__name__})") from None
 
 
 class Gateway:
@@ -125,7 +127,7 @@ class Gateway:
 
     def account(self, trace: Trace) -> None:
         if self.rules.spend_limit_usd is not None and trace.cost_usd is None:
-            raise Unavailable("Cannot enforce spending limit without hosted cost data")
+            raise UnavailableError("Cannot enforce spending limit without hosted cost data")
         self.spend += trace.cost_usd or 0.0
 
     async def query(self, model: Model, board: chess.Board, attempt: int) -> Reply:
@@ -134,10 +136,10 @@ class Gateway:
         headers = {"Accept-Encoding": "identity"}
         if key:
             if self.rules.spend_limit_usd is not None and self.spend >= self.rules.spend_limit_usd:
-                raise Unavailable("Reported cost reached the tournament spending limit")
+                raise UnavailableError("Reported cost reached the tournament spending limit")
             if self.remaining is not None:
                 if self.remaining <= 0:
-                    raise Unavailable("Request limit reached. Continue with --resume.")
+                    raise UnavailableError("Request limit reached. Continue with --resume.")
                 self.remaining -= 1
             headers["Authorization"] = f"Bearer {key}"
         payload: dict[str, object] = {
@@ -163,7 +165,7 @@ class Gateway:
         )
         choice = completion.choices[0]
         if choice.finish_reason not in (None, "stop", "length"):
-            raise Unavailable(f"{model.name} did not return a normal completion")
+            raise UnavailableError(f"{model.name} did not return a normal completion")
         usage = completion.usage
         details = usage.completion_tokens_details if usage else None
         try:
@@ -176,7 +178,7 @@ class Gateway:
                 truncated=choice.finish_reason == "length",
             )
         except ValidationError:
-            raise Unavailable(f"{model.name} returned invalid response metadata") from None
+            raise UnavailableError(f"{model.name} returned invalid response metadata") from None
         if key:
             self.account(trace)
         return Reply(choice.message.content or "", trace, round((monotonic() - started) * 1000))

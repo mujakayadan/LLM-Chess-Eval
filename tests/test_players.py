@@ -4,12 +4,13 @@ from pathlib import Path
 from unittest.mock import AsyncMock, Mock
 
 import chess
+import chess.engine
 import httpx
 import pytest
 
 from chess_eval.config import Model, Stockfish, Tournament, schedule
 from chess_eval.game import play
-from chess_eval.gateway import Gateway, Unavailable, prompt
+from chess_eval.gateway import Gateway, UnavailableError, prompt
 from chess_eval.players import connect, engine_player
 
 LOCAL = Model(name="Local", kind="local", model="example")
@@ -83,7 +84,7 @@ def test_provider_failure_never_awards_points(status, body):
         ):
             await play(RULES, schedule(RULES)[0], {"Local": player})
 
-    with pytest.raises(Unavailable) as error:
+    with pytest.raises(UnavailableError) as error:
         asyncio.run(run())
     assert "private diagnostic" not in str(error.value)
 
