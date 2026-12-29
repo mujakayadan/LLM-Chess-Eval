@@ -1,0 +1,20 @@
+name = "Model Invitational"
+max_plies = 100
+attempts = 2
+show_legal_moves = false
+requests_per_minute = 30
+max_tokens = 256
+
+[[players]]
+name = "Model A"
+kind = "openrouter"
+model = "openai/gpt-4o-mini"
+
+[[players]]
+name = "Model B"
+kind = "openrouter"
+model = "google/gemini-2.5-flash"
+
+[[players]]
+name = "Greedy"
+kind = "greedy"
