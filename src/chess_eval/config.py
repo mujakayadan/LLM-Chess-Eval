@@ -41,10 +41,13 @@ class Stockfish(Record):
     nodes: int = Field(default=10000, ge=1, le=100_000_000)
 
 
+MODEL_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+:/-]{0,159}$")
+
+
 class Model(Record):
     name: Name
-    kind: Literal["openrouter", "openai", "local"]
-    model: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._+:/-]{0,159}$")
+    kind: Literal["openrouter", "local"]
+    model: str = Field(pattern=MODEL_ID)
 
 
 Player = Annotated[Bot | Model | Stockfish, Field(discriminator="kind")]

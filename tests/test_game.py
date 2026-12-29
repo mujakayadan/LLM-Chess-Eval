@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from chess_eval.config import Bot, Opening, Tournament, schedule
 from chess_eval.game import play, replay, valid_move
-from chess_eval.players import Reply
+from chess_eval.gateway import Reply
 from chess_eval.scores import standings
 
 FIELD = [Bot(name="North", kind="checks"), Bot(name="South", kind="random")]

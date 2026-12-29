@@ -6,14 +6,14 @@ requests_per_minute = 30
 max_tokens = 256
 
 [[players]]
-name = "Model A"
+name = "GPT-4o mini"
 kind = "openrouter"
 model = "openai/gpt-4o-mini"
 
 [[players]]
-name = "Model B"
+name = "Gemini Flash Lite"
 kind = "openrouter"
-model = "google/gemini-2.5-flash"
+model = "google/gemini-2.5-flash-lite"
 
 [[players]]
 name = "Greedy"

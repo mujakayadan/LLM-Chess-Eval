@@ -2,40 +2,58 @@
 
 Run a paired round robin between language models, Stockfish and seeded chess bots. Each opponent pair plays the same opening twice with colors reversed. The offline report lets you inspect standings, compare opponents and replay every game.
 
-## Run a tournament
+## Quick start with uv
 
-Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). Run commands from the repository root.
+Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked dependencies and play a complete offline tournament.
 
 ```sh
 uv sync --frozen
-uv run --frozen chess-eval plan config/demo.toml
 uv run --frozen chess-eval run config/demo.toml --out results/demo
 ```
 
-Open `results/demo/index.html` in a browser. [The demo](config/demo.toml) plays 12 games with three bots and two openings. It needs no model credentials or engine. Select a game, click any move, or use the arrow keys. The viewer starts at the end of the prescribed opening.
+Open `results/demo/index.html` to see the standings and replay games. [The demo](config/demo.toml) plays 12 games with three bots and two openings. It needs no model credentials or engine.
 
-## Benchmark models
+## Benchmark hosted models with one OpenRouter key
 
-1. Review [the model example](config/models.toml). Choose model IDs available from your provider. Use a versioned ID when possible. Keep private configurations in `config/local.toml`.
-2. Preview the fixtures and maximum number of model requests. Planning reads the configuration without starting an engine or calling a model.
+The [hosted tournament](config/models.toml) pairs GPT-4o mini, Gemini Flash Lite and a greedy bot. All hosted players share one **`OPENROUTER_API_KEY`** and one rate limit. The prefix in a model ID selects the model family on OpenRouter.
 
-   ```sh
-   uv run --frozen chess-eval plan config/models.toml
-   ```
+### Find models and check the schedule
 
-3. Set the required environment variables in the process or in an ignored `.env` in the current directory. Process values take precedence. [The environment template](.env.example) lists the supported variables. Keep secrets out of TOML and player names.
-4. Run the tournament. **Hosted calls can incur charges.** The example schedules six games and up to 800 requests across both models. A request includes the position and move history. The output token limit does not bound input charges.
+```sh
+uv run --frozen chess-eval models gemini
+uv run --frozen chess-eval plan config/models.toml --check-models
+```
 
-   ```sh
-   uv run --frozen chess-eval run config/models.toml --out results/models
-   ```
+`models` lists IDs from the [public OpenRouter catalog](https://openrouter.ai/models) that accept text, produce text only and advertise `temperature` and `max_tokens`. Omit the search term to list all matches. The optional `--check-models` flag checks hosted IDs against one public catalog response before printing the schedule. Both commands work without a key and send no prompts. Catalog presence does not guarantee account access or routing availability.
+
+Use `uv run --frozen chess-eval plan config/models.toml` for an offline preview. The example schedules six games with a ceiling of 800 model requests including retries.
+
+### Play the matches
+
+Create an [OpenRouter key](https://openrouter.ai/settings/keys) and set `OPENROUTER_API_KEY` in your environment or the ignored `.env` at the repository root. Environment values take precedence. [The environment template](.env.example) also lists the optional Stockfish path.
+
+**Hosted inference can incur charges.** Review the schedule and pricing first. Each request includes the position and move history. The output token limit does not bound input charges.
+
+```sh
+uv run --frozen chess-eval run config/models.toml --out results/models
+```
+
+Open `results/models/index.html` for the results. To change the lineup, copy the tournament file to `config/local.toml`, edit the player blocks and use that path for both `plan` and `run`. Use versioned IDs when available. Keep secrets out of TOML and player names.
+
+```toml
+[[players]]
+name = "GPT-4o mini"
+kind = "openrouter"
+model = "openai/gpt-4o-mini"
+```
+
+## Player configuration
 
 Each `[[players]]` entry needs a unique `name` and a `kind`. Names start with an ASCII letter or digit and are limited to 48 characters. Use distinct labels for two configurations of the same model. A field can contain 2–32 entrants.
 
 | Kind | Extra fields | Connection or policy |
 | --- | --- | --- |
 | `openrouter` | `model` | OpenRouter chat completions with `OPENROUTER_API_KEY` |
-| `openai` | `model` | OpenAI chat completions with `OPENAI_API_KEY` |
 | `local` | `model` | OpenAI-compatible server at `http://127.0.0.1:11434/v1/chat/completions` without authentication |
 | `stockfish` | `skill` from 0 to 20, optional `nodes` (10,000) | Set `STOCKFISH_PATH` to a trusted [Stockfish executable](https://stockfishchess.org/download/). Each game gets a fresh process. |
 | `random` | — | Uniform legal move |

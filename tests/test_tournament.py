@@ -9,7 +9,7 @@ from filelock import FileLock, Timeout
 
 from chess_eval.cli import preview, run
 from chess_eval.config import Tournament
-from chess_eval.players import Unavailable
+from chess_eval.gateway import Unavailable
 from chess_eval.tournament import prepare, run_games
 
 
@@ -73,7 +73,7 @@ def test_failure_leaves_no_scored_game(tmp_path, monkeypatch):
     async def unavailable(*args):
         raise Unavailable("provider offline")
 
-    monkeypatch.setattr("chess_eval.players.Gateway.query", unavailable)
+    monkeypatch.setattr("chess_eval.gateway.Gateway.query", unavailable)
     monkeypatch.setenv("OPENROUTER_API_KEY", "placeholder")
     rules = Tournament.load(Path("config/models.toml"))
     _, saved = prepare(rules, tmp_path / "run", False)

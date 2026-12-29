@@ -13,7 +13,8 @@ import httpx
 
 from .config import Fixture, Model, Record, Stockfish, Tournament, schedule
 from .game import Game, play, replay
-from .players import Gateway, api_key, connect, engine_path
+from .gateway import Gateway, api_key
+from .players import connect, engine_path
 
 
 class Manifest(Record):

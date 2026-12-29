@@ -9,13 +9,21 @@ from dotenv import load_dotenv
 from filelock import FileLock, Timeout
 
 from .config import Model, Tournament, schedule
-from .players import Unavailable
+from .gateway import Unavailable, catalog
 from .report import export
 from .scores import standings
 from .tournament import prepare, run_games
 
 
-def preview(rules: Tournament) -> None:
+def preview(rules: Tournament, check_models: bool = False) -> None:
+    hosted = {p.model for p in rules.players if isinstance(p, Model) and p.kind == "openrouter"}
+    if check_models and hosted:
+        missing = hosted - asyncio.run(catalog())
+        if missing:
+            raise Unavailable(
+                "Missing or incompatible OpenRouter IDs: " + ", ".join(sorted(missing))
+            )
+        print("Verified in OpenRouter catalog: " + ", ".join(sorted(hosted)))
     models = sum(isinstance(p, Model) for p in rules.players)
     calls = rules.game_count * rules.max_plies * rules.attempts * models // len(rules.players)
     print(f"{rules.name} | {rules.game_count} games | at most {calls} model requests")
@@ -41,17 +49,30 @@ def run(rules: Tournament, directory: Path, resume: bool) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Paired round-robin chess benchmark")
     commands = parser.add_subparsers(required=True, dest="action")
+    models = commands.add_parser("models", help="List compatible OpenRouter IDs without a key")
+    models.add_argument("filter", nargs="?", default="", help="Case-insensitive ID substring")
     plan = commands.add_parser("plan", help="Validate and list games without contacting players")
     plan.add_argument("config", type=Path)
+    plan.add_argument(
+        "--check-models",
+        action="store_true",
+        help="Check hosted IDs against the public OpenRouter catalog",
+    )
     start = commands.add_parser("run", help="Play a tournament and export reports")
     start.add_argument("config", type=Path)
     start.add_argument("--out", type=Path, required=True, help="New tournament directory")
     start.add_argument("--resume", action="store_true", help="Verify and skip completed games")
     args = parser.parse_args()
     try:
+        if args.action == "models":
+            query = args.filter.casefold()
+            for model_id in sorted(asyncio.run(catalog())):
+                if query in model_id.casefold():
+                    print(model_id)
+            return 0
         rules = Tournament.load(args.config)
         if args.action == "plan":
-            preview(rules)
+            preview(rules, args.check_models)
         else:
             load_dotenv(Path(".env"), interpolate=False)
             run(rules, args.out.resolve(), args.resume)
