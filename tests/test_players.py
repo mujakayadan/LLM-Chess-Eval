@@ -9,7 +9,8 @@ import pytest
 
 from chess_eval.config import Model, Stockfish, Tournament, schedule
 from chess_eval.game import play
-from chess_eval.players import Gateway, Unavailable, connect, engine_player, prompt
+from chess_eval.gateway import Gateway, Unavailable, prompt
+from chess_eval.players import connect, engine_player
 
 LOCAL = Model(name="Local", kind="local", model="example")
 REMOTE = Model(name="Remote", kind="openrouter", model="provider/model")
