@@ -8,6 +8,7 @@ import chess
 import httpx
 import pytest
 
+from chess_eval.catalog import Entry, revisions
 from chess_eval.cli import main, preview
 from chess_eval.config import Tournament
 from chess_eval.gateway import Gateway, Unavailable
@@ -16,8 +17,11 @@ from chess_eval.gateway import Gateway, Unavailable
 def entry(identifier):
     return {
         "id": identifier,
+        "created": 1,
+        "canonical_slug": identifier + "-revision",
+        "top_provider": {"max_completion_tokens": 10000},
         "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
-        "supported_parameters": ["temperature", "max_tokens"],
+        "supported_parameters": ["reasoning", "max_tokens"],
     }
 
 
@@ -31,7 +35,7 @@ def test_catalog_discovery_is_anonymous_and_filters_models(monkeypatch, capsys):
         entry("another/b"),
         image,
         entry("family/invalid\ntext"),
-        {**entry("family/c"), "supported_parameters": ["max_tokens"]},
+        {**entry("family/c"), "supported_parameters": ["temperature"]},
     ]
 
     async def send(self, request, **kwargs):
@@ -42,24 +46,24 @@ def test_catalog_discovery_is_anonymous_and_filters_models(monkeypatch, capsys):
 
     monkeypatch.setattr(httpx.AsyncClient, "send", send)
     assert main() == 0
-    assert capsys.readouterr().out == "family/a\n"
+    assert capsys.readouterr().out == "family/a family/a-revision\n"
 
 
 def test_plan_checks_hosted_players_once_and_only_on_request(monkeypatch):
-    lookup = AsyncMock(return_value=set())
-    monkeypatch.setattr("chess_eval.cli.catalog", lookup)
-    rules = Tournament.load(Path("config/models.toml"))
+    lookup = AsyncMock(return_value={})
+    monkeypatch.setattr("chess_eval.catalog.catalog", lookup)
+    rules = Tournament.load(Path("config/frontier.toml"))
     preview(rules)
     preview(Tournament.load(Path("config/demo.toml")), check_models=True)
     lookup.assert_not_called()
-    with pytest.raises(Unavailable, match="openai/gpt-4o-mini"):
+    with pytest.raises(Unavailable, match="Missing or incompatible"):
         preview(rules, check_models=True)
     lookup.assert_awaited_once()
 
 
 def test_hosted_players_share_one_gateway(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "placeholder")
-    rules = Tournament.load(Path("config/models.toml")).model_copy(
+    rules = Tournament.load(Path("config/frontier.toml")).model_copy(
         update={"requests_per_minute": 6000}
     )
     ids = []
@@ -67,7 +71,11 @@ def test_hosted_players_share_one_gateway(monkeypatch):
     def reply(request):
         assert str(request.url) == "https://openrouter.ai/api/v1/chat/completions"
         assert request.headers["Authorization"] == "Bearer placeholder"
-        ids.append(json.loads(request.content)["model"])
+        body = json.loads(request.content)
+        assert "temperature" not in body
+        assert body["reasoning"] == {"effort": "high", "exclude": True}
+        assert body["provider"] == {"require_parameters": True}
+        ids.append(body["model"])
         return httpx.Response(200, json={"choices": [{"message": {"content": "e2e4"}}]})
 
     async def play():
@@ -78,4 +86,29 @@ def test_hosted_players_share_one_gateway(monkeypatch):
             assert list(gateway.next_request) == ["openrouter"]
 
     asyncio.run(play())
-    assert ids == ["openai/gpt-4o-mini", "google/gemini-2.5-flash-lite"]
+    assert ids == [player.model for player in rules.hosted[:2]]
+
+
+def test_rejects_unsupported_settings_and_changed_revision(monkeypatch):
+    rules = Tournament.load(Path("config/frontier.toml"))
+    entries = {
+        player.model: Entry.model_validate(
+            {**entry(player.model), "canonical_slug": player.revision}
+        )
+        for player in rules.hosted
+    }
+    monkeypatch.setattr("chess_eval.catalog.catalog", AsyncMock(return_value=entries))
+    assert revisions(rules) == {player.model: player.revision for player in rules.hosted}
+    with pytest.raises(Unavailable, match="temperature"):
+        revisions(rules.model_copy(update={"temperature": 0.0}))
+    with pytest.raises(Unavailable, match="output limit"):
+        revisions(rules.model_copy(update={"max_tokens": 12000}))
+    first = rules.hosted[0]
+    entries[first.model] = Entry.model_validate(
+        {**entry(first.model), "reasoning": {"supported_efforts": ["low"]}}
+    )
+    with pytest.raises(Unavailable, match="reasoning effort"):
+        revisions(rules)
+    entries[first.model] = Entry.model_validate(entry(first.model))
+    with pytest.raises(Unavailable, match="revision changed"):
+        revisions(rules)
