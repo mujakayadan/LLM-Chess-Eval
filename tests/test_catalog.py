@@ -11,7 +11,7 @@ import pytest
 from chess_eval.catalog import Entry, revisions
 from chess_eval.cli import main, preview
 from chess_eval.config import Tournament
-from chess_eval.gateway import Gateway, Unavailable
+from chess_eval.gateway import Gateway, UnavailableError
 
 
 def entry(identifier):
@@ -56,7 +56,7 @@ def test_plan_checks_hosted_players_once_and_only_on_request(monkeypatch):
     preview(rules)
     preview(Tournament.load(Path("config/demo.toml")), check_models=True)
     lookup.assert_not_called()
-    with pytest.raises(Unavailable, match="Missing or incompatible"):
+    with pytest.raises(UnavailableError, match="Missing or incompatible"):
         preview(rules, check_models=True)
     lookup.assert_awaited_once()
 
@@ -81,7 +81,7 @@ def test_hosted_players_share_one_gateway(monkeypatch):
     async def play():
         async with httpx.AsyncClient(transport=httpx.MockTransport(reply)) as client:
             gateway = Gateway(rules, client)
-            for player in rules.players[:2]:
+            for player in rules.hosted[:2]:
                 await gateway.query(player, chess.Board(), 1)
             assert list(gateway.next_request) == ["openrouter"]
 
@@ -99,16 +99,16 @@ def test_rejects_unsupported_settings_and_changed_revision(monkeypatch):
     }
     monkeypatch.setattr("chess_eval.catalog.catalog", AsyncMock(return_value=entries))
     assert revisions(rules) == {player.model: player.revision for player in rules.hosted}
-    with pytest.raises(Unavailable, match="temperature"):
+    with pytest.raises(UnavailableError, match="temperature"):
         revisions(rules.model_copy(update={"temperature": 0.0}))
-    with pytest.raises(Unavailable, match="output limit"):
+    with pytest.raises(UnavailableError, match="output limit"):
         revisions(rules.model_copy(update={"max_tokens": 12000}))
     first = rules.hosted[0]
     entries[first.model] = Entry.model_validate(
         {**entry(first.model), "reasoning": {"supported_efforts": ["low"]}}
     )
-    with pytest.raises(Unavailable, match="reasoning effort"):
+    with pytest.raises(UnavailableError, match="reasoning effort"):
         revisions(rules)
     entries[first.model] = Entry.model_validate(entry(first.model))
-    with pytest.raises(Unavailable, match="revision changed"):
+    with pytest.raises(UnavailableError, match="revision changed"):
         revisions(rules)

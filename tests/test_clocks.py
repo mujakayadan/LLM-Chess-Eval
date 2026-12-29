@@ -1,15 +1,17 @@
 import asyncio
 from io import StringIO
 from pathlib import Path
+from unittest.mock import Mock
 
 import chess
 import chess.pgn
+import httpx
 import pytest
 
 from chess_eval.cli import preview
 from chess_eval.config import Tournament, schedule
 from chess_eval.game import Arbiter, Attempt, play, replay
-from chess_eval.gateway import Gateway, Reply, Trace, Unavailable
+from chess_eval.gateway import Gateway, Reply, Trace, UnavailableError
 from chess_eval.report import frames
 from chess_eval.scores import standings
 
@@ -57,6 +59,7 @@ def test_timeout_draw_against_lone_king():
     game = arbiter.accept(
         Attempt(player=arbiter.player, uci="b7b8q", elapsed_ms=60000, trace=Trace())
     )
+    assert game is not None
     assert (game.result, game.reason) == ("1/2-1/2", "time_insufficient_material")
 
 
@@ -75,16 +78,19 @@ def test_clock_charges_retries_and_awards_one_increment():
     assert start["white"] == start["black"] == 180000
     assert end["white"] == 176500 and end["black"] == 0
     assert end["ms"] == 5500 and end["san"] == "e4"
-    node = chess.pgn.read_game(StringIO(str(notation))).next()
+    parsed = chess.pgn.read_game(StringIO(str(notation)))
+    assert parsed is not None
+    node = parsed.next()
+    assert node is not None
     assert node.clock() == 176.5 and node.emt() == 5.5
 
 
 def test_budget_checked_before_hosted_request(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "placeholder")
     rules = cup()
-    gateway = Gateway(rules, None)
-    with pytest.raises(Unavailable, match="without hosted cost"):
+    gateway = Gateway(rules, Mock(spec=httpx.AsyncClient))
+    with pytest.raises(UnavailableError, match="without hosted cost"):
         gateway.account(Trace())
     gateway.account(Trace(cost_usd=5.0))
-    with pytest.raises(Unavailable, match="spending limit"):
+    with pytest.raises(UnavailableError, match="spending limit"):
         asyncio.run(gateway.query(rules.hosted[0], chess.Board(), 1))
