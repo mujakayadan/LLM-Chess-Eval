@@ -1,0 +1,33 @@
+name: Publish knockout paper
+
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "studies/knockout/paper/**"
+      - ".github/workflows/notify-blog.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/knockout/paper/**"
+      - ".github/workflows/notify-blog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: mujakayadan/portfolio/.github/workflows/validate-paper-reusable.yml@6364cca3430a5d26dee4af24bba36687d56899bf # portfolio release 2026-12-29
+    with:
+      paper_dir: studies/knockout/paper
+      bib_file: refs.bib
+      portfolio_ref: 6364cca3430a5d26dee4af24bba36687d56899bf
+
+  notify:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions: {}
+    uses: mujakayadan/portfolio/.github/workflows/notify-paper-updated.yml@6364cca3430a5d26dee4af24bba36687d56899bf # portfolio release 2026-12-29
+    secrets:
+      BLOG_DISPATCH_TOKEN: ${{ secrets.BLOG_DISPATCH_TOKEN }}
