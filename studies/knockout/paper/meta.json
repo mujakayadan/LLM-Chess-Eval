@@ -10,7 +10,7 @@
     "Benchmarks",
     "Stockfish"
   ],
-  "repoUrl": "https://github.com/mujakayadan/LLM-Chess-Eval",
+  "repoUrl": "https://github.com/mujakayadan/llm-chess-eval",
   "bibtexKey": "llmchesseval2026knockout",
   "figureAlt": [
     "GLM can sacrifice its queen for the knight on g4 or retreat its bishop to c1.",

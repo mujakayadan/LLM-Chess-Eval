@@ -236,7 +236,7 @@ The intervention bundles a longer clock, legal actions, a higher reasoning budge
 The legal-choice protocol yielded clean move records, but rapid standings still combined chess with latency. A stronger test would present all models with the same unseen positions, vary the clock independently of the response format, and repeat paired games across openings.
 
 \subsection{Reproduction}
-The archive includes game records, the protocol in \texttt{run\_rapid.py}, TOML configurations, move-level evaluations and per-game means. We used \href{https://github.com/mujakayadan/LLM-Chess-Eval/tree/21443c4c05b5313ed842e16f2078f948cd891f47}{LLM Chess Eval at \texttt{21443c4}}, Python 3.13.14 and \texttt{chess} 2.1.0. The engine SHA-256 digest appears in the move data. The board diagrams use Cburnett pieces rendered by python-chess.
+The archive includes game records, the protocol in \texttt{run\_rapid.py}, TOML configurations, move-level evaluations and per-game means. We used \href{https://github.com/mujakayadan/llm-chess-eval/tree/21443c4c05b5313ed842e16f2078f948cd891f47}{LLM Chess Eval at \texttt{21443c4}}, Python 3.13.14 and \texttt{chess} 2.1.0. The engine SHA-256 digest appears in the move data. The board diagrams use Cburnett pieces rendered by python-chess.
 
 Extract the study to \texttt{results/rapid-study} in the locked project. From its root, run the following offline commands with a matching Stockfish executable at the indicated path. Analysis reuses matching files. An empty analysis directory in a working copy forces a fresh search.
 \begin{flushleft}
