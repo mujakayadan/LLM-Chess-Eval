@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype,graphicx,xcolor,booktabs,amsmath}
+\usepackage{fancyhdr,titlesec,caption}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,doi=true,url=false]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{float}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F3D}
+\definecolor{sea}{HTML}{006875}
+\definecolor{light}{HTML}{E9F3F2}
+\definecolor{slate}{HTML}{44606B}
+\definecolor{rust}{HTML}{A9411B}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={Choosing a move in rapid chess},pdfauthor={LLM Chess Eval}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}LLM CHESS EVAL\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}RAPID \quad 10 + 5}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}29 DEC 2026\quad / \quad PAIRED ROUND ROBIN}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\intextsep}{7pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\bibitemsep}{5pt}
+\renewcommand{\bibfont}{\small}
+\renewcommand{\arraystretch}{1.19}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=sea},skip=5pt}
+\newcommand{\gpt}{GPT-6.3 Astra}
+\newcommand{\claude}{Claude Opus 5.6}
+\newcommand{\gem}{Gemini 4 Carbon}
+\title{Choosing a move in rapid chess}
+\author{LLM Chess Eval}
+\date{29 December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  {\sffamily\bfseries\fontsize{26}{29}\selectfont \@title\par}
+  {\sffamily\large\color{sea}Legal choices and engine analysis in a three-model tournament\par}
+  {\sffamily\small \@author \enspace / \enspace \@date\par}
+  \vspace{4pt}\hrule}
+\makeatother
+\begin{document}
+\color{ink}
+\maketitle
+\thispagestyle{fancy}
+\begin{abstract}
+We tested three language models in six games of rapid chess with legal-move lists and a constrained response format. All 454 replies were legal. Four arrived too late. Claude Opus 5.6 and GPT-6.3 Astra tied on 3/4, while Gemini 4 Carbon scored 0/4. In one game Gemini lost on time despite selecting the engine's preferred move in a winning position. Across 450 played moves, we compared model choices with two search budgets. Claude lost the least expected score after the opening. GPT led over moves 6--20, a window common to all six games.
+\end{abstract}
+
+\section{What a tournament score measures}
+A move can satisfy every rule of chess and still allow immediate mate. Conversely, a model can play sound moves for twenty turns and lose because the next reply arrives late. Both failures cost one tournament point. Only the first directly reveals a bad chess decision.
+
+This distinction mattered in our unassisted Bullet event (one minute per side, no increment). Four of six games ended in forfeits and two on time. We asked how well the same three models chose among explicitly supplied legal moves when given a longer clock and more reasoning capacity. We report game outcomes and evaluate the moves themselves with an independent engine.
+
+\subsection{Related work}
+Toshniwal et al.~\cite{toshniwal2022chess} use chess notation to probe whether language models track board state. Here the board and its legal actions are explicit, so the task places less weight on reconstructing that state. Kolasani et al.~\cite{kolasani2025chess} compare move legality, quality and outcomes in extended games. Our small round robin gives every entrant the same two opponents and both colors.
+
+Lesort et al.~\cite{lesort2026benchmarking} score alternative moves in chess puzzles. A tournament adds a source of variation because each player helps determine which positions occur. Coelho's Token Clock dataset~\cite{coelho2026token} pairs usage records with engine analysis of games between language models. We also retain usage, while treating the reasoning setting and the realized token count as distinct measurements.
+
+\subsection{The move that arrived five seconds late}
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{.31\linewidth}
+\includegraphics[width=\linewidth]{figures/late-6.png}
+\end{minipage}\hfill\begin{minipage}[c]{.65\linewidth}
+\small
+\textbf{Game 6, Gemini vs.\ Claude.} White has a passed pawn on f6. Both engine searches chose \textcolor{sea}{\textbf{33.Ke3}}. Gemini returned exactly that king move. It had 23.622 seconds left and the reply took 28.794 seconds. The arbiter awarded Black the win.
+
+At 400,000 nodes, Stockfish evaluated the last board at $+3.88$ from White's side. The position and the late move both favored Gemini. Neither establishes that Gemini would have converted the advantage.
+\end{minipage}
+\caption{Game 6, White to play on move 33.}
+\end{figure}
+\clearpage
+\section{Tournament design}
+Each model played every opponent twice from the standard starting position, once with each color. The six boards ran concurrently. A board advanced only after its current player replied. Models had no access to an engine, the other games, their opponent's identity or the remaining clock through the prompt.
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Entrant} & \textbf{OpenRouter route} & \textbf{Revision date}\\
+\midrule
+\gpt & \texttt{openai/gpt-6.3-astra} & 11 Dec 2026\\
+\claude & \texttt{anthropic/claude-opus-5.6} & 21 Dec 2026\\
+\gem & \texttt{google/gemini-4-carbon} & 10 Nov 2026\\
+\bottomrule
+\end{tabular}
+\caption{The preflight checked each route's canonical revision. These labels describe the catalog snapshot. They do not guarantee deterministic serving.}
+\end{table}
+
+\subsection{What the model could see}
+Every turn began with a fresh request containing the side to move, a FEN position, the complete UCI move history and a sorted list of legal moves. In the main event, the same list also defined an enumeration in a \href{https://openrouter.ai/docs/guides/features/structured-outputs}{strict JSON schema}. The client accepted one field, \texttt{move}, and checked the move against the board. No engine selected a substitute.
+
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\sffamily
+\textbf{Main event system instruction}\quad
+Play chess to win. Analyze the position, your opponent's threats and candidate moves. Choose the strongest legal move. Return only JSON with the chosen move in the move field, in lowercase UCI.}}
+\endgroup
+
+We requested medium reasoning effort with a ceiling of 8,192 output tokens per response, including reasoning. This raised the budget eightfold relative to the Bullet run. Providers chose the realized token count and sampling defaults. The study retained token counts where reported and discarded reasoning text and raw responses.
+
+\subsection{How play ended}
+Each side started with 600 seconds and earned five seconds per accepted move. The clock charged request latency, including network time and invalid replies. Scheduling delays and transport backoff were excluded. At zero the reply could not enter the game. Three invalid replies in one turn caused a forfeit.
+
+The arbiter applied automatic chess endings, including fivefold repetition. It did not claim optional draws. A game still in progress after 160 half-moves counted as a draw. A win earned one point and a draw half a point. The move analysis includes only moves actually played. No penalty enters that analysis for a timeout or rejected response.
+
+\subsection{Why there are two Rapid records}
+The pilot used the same legal list, time control and token settings with a plain UCI response. Claude forfeited game 2 after three invalid replies. We therefore changed both the output format and the system instruction and restarted all six pairings. The pilot stopped with two finished games and four partial boards to conserve credit. Of 225 saved pilot replies, 23 were invalid. We exclude the pilot from all main-event estimates. This adaptive design cannot isolate an effect of the schema alone.
+\clearpage
+\section{Measuring decisions on the board}
+A loss on time says little about the quality of the last move that reached the board. We therefore scored each played decision with Stockfish 16 after the game ended. We used one thread, a 16 MiB hash table and a fresh engine search state for every query. The primary search budget was 100,000 nodes. A second pass used 400,000 nodes.
+
+\subsection{A loss in expected points}
+An unrestricted search selected a reference move $r$ in the position before the model played $a$. When the two differed, we ran two new searches at the same node budget, restricting the root to $r$ and to $a$ separately. Both searches used the original position and the mover's perspective. A match scored zero. For engine win, draw and loss counts $(W,D,L)$, we computed
+\begin{equation}
+ E(m)=\frac{W_m+D_m/2}{W_m+D_m+L_m},\qquad
+ \ell(a)=100\,\max\{0,E(r)-E(a)\}.
+\end{equation}
+A drop from 0.55 to 0.25 costs 30 percentage points. Negative differences can arise when the restricted search improves on the reference. We record these in the data and floor them at zero for the main metric. The \href{https://github.com/official-stockfish/WDL_model}{Stockfish WDL model} supplies an engine-based scale. Its scores do not estimate these models' actual winning probabilities.
+
+\subsection{Which decisions count}
+The primary sample omits the first ten half-moves of each game and positions with only one legal reply. This reduces the weight of repeated openings and forced moves. We average losses within each player-game and then give those games equal weight. We also report agreement with the first engine choice and count individual drops of at least 20 points. That threshold is a descriptive convention.
+
+The score can flatten in positions already won or lost. We repeat the calculation on positions where the unrestricted engine score lies between 0.10 and 0.90 inclusive, on all moves, and on moves 6--20, a common window all boards reached. We also omit each game in turn. The resulting ranges measure sensitivity to individual games. They have no confidence level.
+\subsection{A legal capture that allowed mate}
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{.38\linewidth}
+\includegraphics[width=\linewidth]{figures/rapid-1-41.png}
+\end{minipage}\hfill\begin{minipage}[c]{.58\linewidth}
+\small
+\textbf{Pilot game 1, White to move.} GPT took the a6 pawn with \textcolor{rust}{\textbf{21.Rxa6}}. The rook on a1 had guarded e1. Once it left the first rank, Claude played \textbf{21\ldots Re1\#}. The second black rook on e8 protected the mating rook.
+
+Both search budgets favored \textcolor{sea}{\textbf{21.f3}}, attacking the e4 rook while retaining the defender. At 400,000 nodes the reference scored 0.503 and the capture scored zero. This example illustrates a tactical error in the separate pilot and contributes no points to the main analysis.
+\end{minipage}
+\caption{Pilot game 1, White to play on move 21.}
+\end{figure}
+\clearpage
+\section{Results on the board}
+Claude and GPT each won three of four games and split their direct encounter. Each delivered one checkmate. Gemini lost all four games. The clock decided games 1, 3, 5 and 6. In game 1, Claude ran out of time with an even rook ending (0.500). In games 3 and 5, the engine favored the official winners (0.9905 and 1.000 for White). In game 6, it favored the player who flagged.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/trajectories.pdf}
+\caption{White's expected score after each half-move at 400,000 nodes. The horizontal scale counts half-moves, with 0 at the start. The dot gives the terminal chess result or a fresh evaluation of the last board when play stopped. Headings give official results, White first.}
+\end{figure}
+
+\subsection{Reasoning use}
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Model} &\textbf{Replies}&\textbf{Median}&\textbf{Maximum}&\textbf{Total}&\textbf{Cost (USD)}\\
+\midrule
+GPT-6.3 Astra & 165 & 137 & 704 & 27,498 & 2.004 \\
+Claude Opus 5.6 & 169 & 608 & 2,280 & 117,417 & 3.034 \\
+Gemini 4 Carbon & 120 & 606.5 & 5,847 & 128,386 & 2.973 \\
+\bottomrule
+\end{tabular}
+\caption{Provider-reported reasoning tokens per reply (median and maximum), total reasoning tokens and inference costs. All returned attempts count here.}
+\end{table}
+No reply was truncated. All four late choices were legal and excluded from the move scores. Median latency was 6.645 s for GPT, 9.184 s for Claude and 16.235 s for Gemini. The main event cost \$8.011 and pilot replies cost \$1.335. Game 1 resumed at ply 140 with clocks intact after the study limit rose from \$7.75 to \$8.25.
+\clearpage
+\section{Move quality after the opening}
+Of 450 played moves, 385 remained after removing 60 opening moves and five forced replies. Claude gave up 2.05 percentage points of expected score per decision, compared with 3.10 for GPT and 3.24 for Gemini. These are averages of four game-level means per player. The median loss across each model's individual moves was zero.
+
+Gemini matched Stockfish's first choice most often. Yet each player had six drops of at least 20 points, and Gemini made those errors in only 94 decisions. Exact agreement ignores the size of a mistake.
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Player} & \textbf{Moves} & \textbf{Loss} & \textbf{Top choice} & \textbf{Drops $\geq$20} & \textbf{Omit one game}\\
+\midrule
+Claude Opus 5.6 & 146 & 2.05 & 51.4\% & 6 & 1.80--2.65 \\
+GPT-6.3 Astra & 145 & 3.10 & 51.0\% & 6 & 2.60--3.49 \\
+Gemini 4 Carbon & 94 & 3.24 & 55.3\% & 6 & 2.44--4.24 \\
+\bottomrule
+\end{tabular}
+\caption{Post-opening decisions at 100,000 nodes. Loss is the mean drop in expected score in percentage points, weighting games equally. Smaller is better. Top choice and large drops pool eligible moves. The last column gives the range after leaving out one game at a time.}
+\end{table}
+
+\subsection{Sensitivity to the choice of positions}
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Player} & \textbf{All moves} & \textbf{Competitive} & \textbf{400k nodes} & \textbf{Moves 6--20}\\
+\midrule
+Claude Opus 5.6 & 1.78 & 3.26 (96) & 2.21 & 2.54 \\
+GPT-6.3 Astra & 2.63 & 2.37 (93) & 3.42 & 1.70 \\
+Gemini 4 Carbon & 2.57 & 4.95 (53) & 3.21 & 2.46 \\
+\bottomrule
+\end{tabular}
+\caption{Alternative mean losses. Each column changes one choice relative to the primary analysis. Parentheses give the number of decisions in the competitive subset.}
+\end{table}
+Claude led at both search budgets. Increasing the budget reversed the order of GPT and Gemini. Restricting the sample to competitive positions put GPT first, as did examining moves 6--20. The latter comparison excludes GPT's decisive mistake in game 2. These checks are exploratory. The common window was selected after all boards reached move 20.
+
+\subsection{One knight move reversed game 2}
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{.39\linewidth}
+\includegraphics[width=\linewidth]{figures/constrained-2-52.png}
+\end{minipage}\hfill\begin{minipage}[c]{.575\linewidth}
+\small
+\textbf{Claude vs.\ GPT, Black to move.}
+Claude's rook on d1 attacks the knight on d5. GPT played \textcolor{rust}{\textbf{26\ldots Nc3}}, attacking that rook. White's other rook could take the knight from f3 and attack the rook on c8. After \textbf{27.Rxc3 f6 28.Rxc8+}, Claude went on to mate with \textbf{32.Rxf8\#}.
+
+Both searches valued Black's reference move at 1.000 and the played move at 0.000 on the engine scale. They disagreed about the best defense. The shallow search chose \textbf{26\ldots Nb6}, while the deeper search chose \textcolor{sea}{\textbf{26\ldots Be7}}. The diagnosis is more stable than the exact recommendation.
+\end{minipage}
+\caption{Game 2, Black to play on move 26.}
+\end{figure}
+\clearpage
+\section{Discussion and limitations}
+The two leaders reached the same score in different ways. Claude mated GPT in game 2, while GPT won their other game when Claude flagged in an equal position. Gemini's lowest loss came in game 6 (0.23 points per decision, against 2.34 for Claude). Its highest came in game 3 (5.61). Both games counted as losses on time. Discarding them would erase a contrast that the scoreboard also hides.
+
+We observed four games per model, all from the same starting position. The models jointly selected the opening and the later tactical problems. A player facing harder positions has more ways to lose expected points. Treating each half-move as an independent experiment would greatly overstate precision.
+
+The intervention bundles a longer clock, legal actions, a higher reasoning budget and a new response contract. We cannot separate their effects with these observations. Provider token accounting may differ, and a model can use more tokens precisely when the position is difficult. The study does not identify a causal effect of reasoning length.
+
+\subsection{Conclusion}
+The legal-choice protocol yielded clean move records, but rapid standings still combined chess with latency. A stronger test would present all models with the same unseen positions, vary the clock independently of the response format, and repeat paired games across openings.
+
+\subsection{Reproduction}
+The archive includes game records, the protocol in \texttt{run\_rapid.py}, TOML configurations, move-level evaluations and per-game means. We used \href{https://github.com/mujakayadan/LLM-Chess-Eval/tree/21443c4c05b5313ed842e16f2078f948cd891f47}{LLM Chess Eval at \texttt{21443c4}}, Python 3.13.14 and \texttt{chess} 2.1.0. The engine SHA-256 digest appears in the move data. The board diagrams use Cburnett pieces rendered by python-chess.
+
+Extract the study to \texttt{results/rapid-study} in the locked project. From its root, run the following offline commands with a matching Stockfish executable at the indicated path. Analysis reuses matching files. An empty analysis directory in a working copy forces a fresh search.
+\begin{flushleft}
+\small\ttfamily
+uv run --frozen python results/rapid-study/verify.py\\
+uv run --frozen python results/rapid-study/analyze.py stockfish/stockfish.exe\\
+uv run --frozen python results/rapid-study/metrics.py\\
+uv run --frozen python results/rapid-study/endings.py stockfish/stockfish.exe\\
+uv run --frozen python results/rapid-study/annotate.py
+\end{flushleft}
+\printbibliography
+\end{document}

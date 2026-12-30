@@ -32,12 +32,13 @@ ignore = ["E501"]  # Ruff's formatter controls line length.
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]  # pytest uses plain assertions.
+"studies/**/test_*.py" = ["S101"]  # pytest study fixtures use plain assertions.
 
 [tool.ty.environment]
 python-version = "3.13"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "studies"]
 addopts = ["--strict-markers", "--cov=chess_eval", "--cov-report=term-missing"]
 
 [tool.coverage.run]

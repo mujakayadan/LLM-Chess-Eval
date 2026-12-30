@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype,graphicx,xcolor,booktabs,amsmath,fancyhdr,titlesec,caption,float}
+\usepackage[backend=biber,style=numeric,sorting=none,maxbibnames=3,url=false]{biblatex}
+\addbibresource{refs.bib}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F3D}
+\definecolor{sea}{HTML}{006875}
+\definecolor{slate}{HTML}{44606B}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={What advances a language model in a chess knockout?},pdfauthor={LLM Chess Eval}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}LLM CHESS EVAL\quad /\quad TOURNAMENT STUDY}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}16 MODELS \quad / \quad PAIRED GAMES}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}DECEMBER 2026 \quad / \quad EXPERIMENTAL REPORT}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\intextsep}{7pt}
+\setlength{\bibitemsep}{5pt}
+\renewcommand{\bibfont}{\small}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\captionsetup{font={small,sf},labelfont={bf,color=sea},skip=5pt}
+\title{What advances a language model in a chess knockout?}
+\author{LLM Chess Eval}
+\date{December 2026}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  {\sffamily\bfseries\fontsize{24}{27}\selectfont\raggedright \@title\par}
+  {\sffamily\small \@author \enspace / \enspace \@date\par}
+  \vspace{4pt}\hrule}
+\let\ps@plain\ps@fancy
+\makeatother
+\AtBeginDocument{\color{ink}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluated 16 language models in a color-reversed chess knockout without chess clocks. Gemini 4 Carbon won on a narrow engine tiebreak. Of 30 games, 15 ended in forfeits after truncated replies, eight reached the move limit and seven ended in mate. A separate points league yielded three co-leaders. On two fixed positions, limiting the menu to five Stockfish candidates reduced mean loss from 28.21 to 8.44 percentage points across 18 matched decisions. The results distinguish the ability to submit a move, the quality of a legal choice and the effect of help from an engine.
+\end{abstract}
+
+\section{Three ways to win a match}
+In one first-round game, GLM took a knight with its queen. The move was legal. It also left the queen hanging. In another game MiMo had a large advantage when its third consecutive reply ran out of tokens. Neither board needed a chess clock to produce a decisive result. The two losses call for different explanations.
+
+We ask how often the result reflects play over the board, how often it depends on the ability to return a move, and how often the evaluation of an unfinished position selects the qualifier. A knockout makes a broad field affordable. For $n$ competitors, two games per pairing require $2(n-1)$ games in a knockout and $n(n-1)$ in a double round robin. With 16 entrants those costs are 30 and 240 games.
+
+\subsection{Related work}
+Kolasani et al.~\cite{kolasani2025chess} track legality, move quality and outcomes in extended chess play against a random opponent. Here each model's choices shape the positions another model faces. Lesort et al.~\cite{lesort2026benchmarking} use chess puzzles for prompt optimization and evaluate alternatives with an engine. Their distinction between exact agreement and the quality of other choices also matters in tournament play.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.32\linewidth]{figures/queen.png}
+\caption{GLM 5.4 against GPT-6.3 Astra. White can take the knight on g4 or retreat the bishop to c1.}
+\end{figure}
+
+After 9.f4 Ng4, GLM played \textbf{10.Qxg4}. GPT took the queen with its bishop from e6 and delivered mate on move 17. At 100,000 nodes Stockfish preferred \textbf{10.Bc1}. The restricted searches valued the retreat at 0.502 and the capture at 0.000 for White.
+\clearpage
+\section{Tournament protocol}
+The field contains one route from each of 16 model families. We selected a mixture of premium and lower-cost entrants advertising reasoning and structured output on OpenRouter. Catalog revisions, serving providers, quoted prices and effort settings are in the study records. The selection is purposive. It cannot estimate the average strength of all available models.
+
+\subsection{Pairing and game length}
+We shuffled the field once with Python's seed 20261229. Adjacent entrants played twice, exchanging colors. Winners met in adjacent bracket order. All games in a round shared an opening, including the full move history. We used the Najdorf, Queen's Gambit, Ruy Lopez and King's Indian in successive rounds. The first model decision followed eight or nine complete moves.
+
+Games ended on automatic chess outcomes or after 40 model half-moves, when any unfinished game scored a draw. We allowed no resignations, optional draw claims or chess-clock losses. Transport errors triggered retries or a pause. We extended the transport timeout from four to ten minutes to complete the Grok pairing. Three consecutive invalid responses on one turn lost the game. A truncated response could never supply a move.
+
+\subsection{The move interface}
+At each turn a fresh request gave the side to play, the FEN, all moves in UCI notation and a sorted list of legal moves. A JSON schema enumerated the same choices. The system instruction asked for the strongest legal move after considering threats and alternatives. We exposed neither engine scores nor the opponent's identity. We requested 8,192 output tokens per response, including reasoning. We requested medium reasoning when available and high where medium was unavailable. Each provider controls actual usage. Grok reported more than 8,192 reasoning tokens on 20 of its 40 turns, reaching 30,352 on one reply. Equal requests therefore did not establish equal compute.
+
+\subsection{Who advances}
+Wins, draws and losses earned 1, half a point and zero. Tied matches went to the larger combined Stockfish 16 expected score on the two final boards. Let $W,D,L$ be the engine's win, draw and loss counts from White's perspective. For the entrant playing White first, the tiebreak score was
+\begin{equation}
+E=\frac{W+D/2}{W+D+L}, \qquad T=E_1+(1-E_2).
+\end{equation}
+The first entrant advanced if $T>1$ and the second if $T<1$. At equality we compared the sum of color-adjusted centipawns, then used the original bracket order. Automatic chess results took their exact values. Searches used one thread, 16 MiB of hash and a fresh game state with 400,000 nodes per position. We repeated each decision at 100,000 nodes to test sensitivity. Engine scores measure positions under engine play. They cannot tell us how often an LLM would convert an advantage.
+\clearpage
+\section{How the bracket was decided}
+Gemini 4 Carbon won the cup. Its first four wins all came from opponents exhausting their attempts. Its next four games all reached the move limit. GPT-6.3 Astra delivered four checkmates on the way to the final. Counting only the tournament winner obscures this difference in the two paths.
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}llcll@{}}
+\toprule
+\textbf{Round} & \textbf{Pairing} & \textbf{Score} & \textbf{Endings} & \textbf{Qualifier}\\
+\midrule
+16 & Kimi / Step & 1--1 & D D & Kimi*\\
+ & Ergo / HY & 2--0 & F F & Ergo\\
+ & MiniMax / Mistral & 2--0 & F F & MiniMax\\
+ & GLM / GPT & 0--2 & M M & GPT\\
+ & Claude / Grok & 1--1 & D D & Claude*\\
+ & MiMo / Muse & 0--2 & F F & Muse\\
+ & Gemini / Qwen & 2--0 & F F & Gemini\\
+ & Intellect / DeepSeek & 2--0 & F F & Intellect\\
+\midrule
+8 & Kimi / Ergo & 1--1 & M F & Ergo*\\
+ & MiniMax / GPT & 0--2 & M F & GPT\\
+ & Claude / Muse & 2--0 & M M & Claude\\
+ & Gemini / Intellect & 2--0 & F F & Gemini\\
+\midrule
+4 & Ergo / GPT & 0--2 & F M & GPT\\
+ & Claude / Gemini & 1--1 & D D & Gemini*\\
+\midrule
+Final & GPT / Gemini & 1--1 & D D & Gemini*\\
+\bottomrule
+\end{tabular}
+\caption{Each row contains two games. The first entrant had White in the first game. M denotes checkmate, F a forfeit and D a draw at the move limit. An asterisk marks a qualifier selected by expected score.}
+\end{table}
+
+\subsection{A narrow final}
+Gemini had an expected score of 0.511 as Black and 0.500 as White. That gave it 1.011 of two engine points against GPT's 0.989. At 100,000 nodes the totals were 1.0125 and 0.9875. The semifinal margin over Claude was also small, 1.031 to 0.969 at 400,000 nodes. Both search budgets selected the same five tiebreak winners. In a follow-up check we increased the search to 1.6 million and 6.4 million nodes. Gemini remained ahead in both matches. At the largest budget the final margin shrank to 0.007 points (1.0035 to 0.9965). Agreement within one engine cannot establish how continued play would have ended.
+
+\subsection{When a loss leaves the better board}
+Of 30 games, seven ended in mate, eight hit the move limit and 15 ended by forfeit. In three of the forfeits the losing side had an engine expected score above 0.90 on the final board. In the first MiMo--Muse game, White had an evaluation of $+6.64$ when MiMo ran out of attempts. In the Kimi--Ergo quarterfinal, Ergo won one game by mate and forfeited the other from $+5.39$. The tiebreak still advanced Ergo.
+
+\clearpage
+\section{What each model actually played}
+Of 681 recorded replies, 582 yielded moves and 99 ended at the output limit. Every rejected reply carried the provider's length flag. One model, HY4.1 Flash, completed no move. Five entrants played fewer than five moves each. A model's error rate on that little evidence has limited value even when its observed loss is zero.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/coverage.pdf}
+\caption{Exposure in the knockout. Each row includes all rounds the entrant reached. The panels have different scales. A truncated reply can lead to a retry on the same turn.}
+\end{figure}
+
+\subsection{Move quality conditional on a reply}
+We excluded seven forced moves. For the remaining 575 choices we searched the position at 100,000 nodes. If the model differed from Stockfish's first choice $r$, we searched again, restricting the starting move to $r$ and then to the played move $a$, with 100,000 nodes each. From the player's perspective we defined the loss in percentage points as
+\begin{equation}
+\ell(a)=100\max\{0,E(r)-E(a)\}.
+\end{equation}
+An exact match scored zero. The floor absorbs negative differences from search variation. Averaging over eligible moves, Claude lost 0.99 points per choice (106 moves), GPT 2.47 (104), Gemini 2.99 (95) and Ergo 5.82 (41). These estimates depend on the positions reached. A move in a position the engine already considers lost can have zero measured cost. In the second game of the final, the two players exchanged four consecutive losses above 20 points on model half-moves 28--31. The engine eventually valued the last board at 0.500.
+\clearpage
+\section{A points league and a controlled comparison}
+The cup left two questions open. Would a four-player league separate the semifinalists? Would the quality of a choice change when the same model saw a shorter menu? For these experiments we asked models to aim for 1,500 reasoning tokens, kept the 8,192 output request and selected low effort. HY, the only entrant without low effort in the catalog, retained high effort. These changes followed the observed truncations in the cup. The follow-ups are exploratory.
+
+\subsection{A three-way tie}
+Each semifinalist played every other twice in the French Winawer with colors reversed. The 40-half-move cap remained in place. We used standard game points and allowed shared ranks. These are experimental standings, with no official ratings or titles at stake.
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Entrant} & \textbf{Wins} & \textbf{Draws} & \textbf{Losses} & \textbf{Points} & \textbf{Choices} & \textbf{Loss}\\
+\midrule
+Claude Opus 5.6 & 2 & 4 & 0 & 4 & 100 & 2.96\\
+Gemini 4 Carbon & 2 & 4 & 0 & 4 & 86 & 2.76\\
+GPT-6.3 Astra & 2 & 4 & 0 & 4 & 87 & 3.08\\
+Ergo 1.0 & 0 & 0 & 6 & 0 & 29 & 3.11\\
+\bottomrule
+\end{tabular}
+\caption{Double round robin. Choices omit forced moves. Loss averages the drop in expected score in percentage points over those choices.}
+\end{table}
+
+Ergo forfeited five games and Claude checkmated it once. All six games among the co-leaders reached the cap. At 400,000 nodes Stockfish gave White 1.000 in every one of those six final positions. Even scoring all six as White wins would leave the three models tied because they exchanged colors.
+
+\subsection{Comparing the same decisions}
+The remaining budget allowed two of six candidate positions from our separate rapid study. Game 1 supplied Black's 18th move (24 choices) and game 2 supplied White's 15th (39 choices). In each of the first two games we selected the largest recorded loss after ten half-moves among positions with at least ten legal choices and a 400,000-node expected score from 0.10 to 0.90. These difficult cases deliberately emphasize errors. Selection used the earlier games, independently of the knockout.
+
+Each of the 16 entrants saw both positions once per condition. The open response required a JSON move with no list. The legal list included every legal move. The shortlist contained the first five moves from a 400,000-node Stockfish MultiPV search. Both lists appeared in UCI order without scores and constrained the JSON field. Each trial had one attempt. We measured move quality at 100,000 nodes and retained only model--position pairs with a valid reply in all three conditions for that comparison.
+\clearpage
+\section{How much did the shortlist help?}
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Menu} & \textbf{Valid} & \textbf{Truncated} & \textbf{Top choice} & \textbf{Mean loss} & \textbf{Drops $\geq$20}\\
+\midrule
+No list & 19/32 & 11 & 4/18 & 30.74 & 10\\
+All legal & 24/32 & 8 & 2/18 & 28.21 & 9\\
+Stockfish five & 27/32 & 5 & 7/18 & 8.44 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Valid and truncated counts cover all trials. Two additional open replies were invalid. The last three columns use 18 matched decisions from 11 models across two positions.}
+\end{table}
+The five-move menu reduced the measured loss relative to the legal list on ten decisions, tied on eight and increased it on none. Most of the gain did not require finding the first choice. On the Black position, just one of 11 matched replies selected that move with assistance, but mean loss fell from 29.52 to 10.95 points. On the White position, six of seven matched replies picked the first choice and mean loss fell from 26.16 to 4.48 points.
+
+The shortlist supplies chess knowledge directly. It excludes many bad moves, and the engine that supplied it also judged the answers at a different search budget. The effect describes the combined system. Fourteen of 32 model--position pairs lacked a complete set of replies, and the two selected positions cannot support a general estimate of improvement.
+
+\subsection{Playing beyond a single decision}
+We chose Kimi and Step for six inexpensive follow-up games because both reached the first-round cap without truncations and their combined recorded cost was under three cents. Each condition used the Najdorf again with colors reversed and an 80-half-move cap. We recomputed the five candidates for each new board in that condition, using all legal replies if fewer than five existed.
+
+\begin{table}[H]
+\centering
+\small\sffamily
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Menu} & \textbf{Kimi} & \textbf{Step} & \textbf{Moves} & \textbf{Endings}\\
+\midrule
+No list & 1 & 1 & 16 & Two forfeits\\
+All legal & 0.5 & 1.5 & 131 & Draw and mate\\
+Stockfish five & 1.5 & 0.5 & 158 & Draw and mate\\
+\bottomrule
+\end{tabular}
+\caption{Two games per condition with Kimi as White first. Moves exclude the opening. The draws occurred at the cap.}
+\end{table}
+
+Without a list the players submitted 16 invalid replies in 32 attempts. Neither list condition produced an invalid reply. The pair winner changed when we restricted the menu, but two games per condition provide little evidence about which model benefits more. The paths diverged as soon as the players chose different moves.
+
+\clearpage
+\section{Discussion and limitations}
+Gemini won the knockout without delivering a checkmate. GPT delivered four, while Claude had the smallest mean loss among the four semifinalists on positions the knockout produced. The points league gave all three the same score. Each statement follows from a different measurement.
+
+\subsection{Selection and measurement}
+The bracket selects who plays more games. Model choices, color and the opening influence the positions encountered. Engine expected score can conceal mistakes in positions already far from equality. Pooling moves weights longer games more heavily. Individual moves share a history and are not independent replications. The small sample and unequal opponents preclude a reliable Elo estimate or general ranking.
+
+Provider behavior also matters. Identical output requests yielded different reasoning usage. We observed both length failures and replies that exceeded the requested budget in reported reasoning alone. The league changed effort, prompt, opponents and opening together. It cannot identify a separate effect of lowering effort.
+
+\subsection{Cost and reproduction}
+Across 48 games we verified 1,190 model moves against the saved records and PGNs. The two-position experiment contributed 96 separate requests. Recorded costs in US dollars were 11.424 for the cup, 5.441 for the league, 1.352 for the fixed positions and 0.111 for the six additional games. We charged the entire increase in OpenRouter key usage of USD 19.228 to the study. The USD 0.899 difference from saved responses is unattributed. It includes a period with transport timeouts and an early pause when endpoint pricing exceeded the initial reservation.
+
+The study bundle contains game histories, response metadata without raw answers, provider revisions, prompts, the budget policy and analysis tables. With Python 3.13, the locked project and a Stockfish 16 executable matching the recorded digest, run the offline commands in the repository README. The scripts in \texttt{studies/knockout} rebuild the bracket, figures, engine decisions and comparisons without new model calls. Chessboard art uses Cburnett pieces rendered through python-chess.
+
+\subsection{Conclusion}
+For future chess evaluations we recommend reporting completion, over-the-board results and engine loss separately. Give every model a larger shared position set before elimination, vary the openings across paired games, and reserve engine-assisted choices for a separate comparison. These changes would let every model supply evidence even when it exits in round one.
+
+\printbibliography
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "slug": "llm-chess-knockout",
+  "date": "2026-12-30",
+  "authors": [
+    "LLM Chess Eval"
+  ],
+  "tags": [
+    "Chess",
+    "Language models",
+    "Benchmarks",
+    "Stockfish"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/LLM-Chess-Eval",
+  "bibtexKey": "llmchesseval2026knockout",
+  "figureAlt": [
+    "GLM can sacrifice its queen for the knight on g4 or retreat its bishop to c1.",
+    "Moves played and replies cut short for each of the sixteen knockout entrants."
+  ]
+}

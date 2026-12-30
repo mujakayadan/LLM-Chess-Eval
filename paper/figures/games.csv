@@ -1,0 +1,7 @@
+game,white,black,result,termination,plies,final_fen,attempts
+1,GPT-6.3 Astra,Claude Opus 5.6,1-0,time,151,8/8/R7/8/8/8/p1K5/k6r b - - 33 76,152
+2,Claude Opus 5.6,GPT-6.3 Astra,1-0,checkmate,63,5Rkr/3R4/pp3pp1/2B1p2p/8/1N6/P5PP/6K1 b - - 0 32,63
+3,GPT-6.3 Astra,Gemini 4 Carbon,1-0,time,49,2r1nrk1/2q3p1/p4pQB/4p3/8/1P3P2/1PP4P/2KR2R1 b - - 0 25,50
+4,Gemini 4 Carbon,GPT-6.3 Astra,0-1,checkmate,66,6k1/5pp1/3p1b2/P2P3p/8/K4P2/qrP1R1PP/8 w - - 0 34,66
+5,Claude Opus 5.6,Gemini 4 Carbon,1-0,time,57,4r2k/5ppp/3R4/2r2PP1/4P3/1P6/1P5P/1K5R b - - 0 29,58
+6,Gemini 4 Carbon,Claude Opus 5.6,0-1,time,64,2k5/p1p5/1pp2Pp1/3b1r2/4N3/P2N1KR1/1PP5/8 w - - 1 33,65
