@@ -9,7 +9,6 @@
 \usepackage{hyperref}
 \definecolor{ink}{HTML}{142F3D}
 \definecolor{sea}{HTML}{006875}
-\definecolor{rust}{HTML}{A9411B}
 \definecolor{slate}{HTML}{44606B}
 \hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
 pdftitle={What advances a language model in a chess knockout?},pdfauthor={LLM Chess Eval}}
@@ -39,11 +38,11 @@ pdftitle={What advances a language model in a chess knockout?},pdfauthor={LLM Ch
   {\sffamily\bfseries\fontsize{24}{27}\selectfont\raggedright \@title\par}
   {\sffamily\small \@author \enspace / \enspace \@date\par}
   \vspace{4pt}\hrule}
+\let\ps@plain\ps@fancy
 \makeatother
+\AtBeginDocument{\color{ink}}
 \begin{document}
-\color{ink}
 \maketitle
-\thispagestyle{fancy}
 \begin{abstract}
 We evaluated 16 language models in a color-reversed chess knockout without chess clocks. Gemini 4 Carbon won on a narrow engine tiebreak. Of 30 games, 15 ended in forfeits after truncated replies, eight reached the move limit and seven ended in mate. A separate points league yielded three co-leaders. On two fixed positions, limiting the menu to five Stockfish candidates reduced mean loss from 28.21 to 8.44 percentage points across 18 matched decisions. The results distinguish the ability to submit a move, the quality of a legal choice and the effect of help from an engine.
 \end{abstract}
@@ -58,17 +57,11 @@ Kolasani et al.~\cite{kolasani2025chess} track legality, move quality and outcom
 
 \begin{figure}[H]
 \centering
-\begin{minipage}[c]{.345\linewidth}
-\includegraphics[width=\linewidth]{figures/queen.png}
-\end{minipage}\hfill\begin{minipage}[c]{.61\linewidth}
-\small
-\textbf{GLM 5.4 vs.\ GPT-6.3 Astra, White to play.}
-After 9.f4 Ng4, White played \textcolor{rust}{\textbf{10.Qxg4}}. Black's bishop on e6 could take the queen on g4. GPT replied 10\ldots Bxg4 and delivered mate with 17\ldots Qxe2\#.
-
-At 100,000 nodes, Stockfish preferred \textcolor{sea}{\textbf{10.Bc1}}. The two restricted searches valued the retreat at 0.502 and the capture at 0.000 for White.
-\end{minipage}
-\caption{A legal choice that cost White 50.2 percentage points of engine expected score.}
+\includegraphics[width=.32\linewidth]{figures/queen.png}
+\caption{GLM 5.4 against GPT-6.3 Astra. White can take the knight on g4 or retreat the bishop to c1.}
 \end{figure}
+
+After 9.f4 Ng4, GLM played \textbf{10.Qxg4}. GPT took the queen with its bishop from e6 and delivered mate on move 17. At 100,000 nodes Stockfish preferred \textbf{10.Bc1}. The restricted searches valued the retreat at 0.502 and the capture at 0.000 for White.
 \clearpage
 \section{Tournament protocol}
 The field contains one route from each of 16 model families. We selected a mixture of premium and lower-cost entrants advertising reasoning and structured output on OpenRouter. Catalog revisions, serving providers, quoted prices and effort settings are in the study records. The selection is purposive. It cannot estimate the average strength of all available models.
@@ -222,7 +215,7 @@ The bracket selects who plays more games. Model choices, color and the opening i
 Provider behavior also matters. Identical output requests yielded different reasoning usage. We observed both length failures and replies that exceeded the requested budget in reported reasoning alone. The league changed effort, prompt, opponents and opening together. It cannot identify a separate effect of lowering effort.
 
 \subsection{Cost and reproduction}
-Across 48 games we verified 1,190 model moves against the saved records and PGNs. The two-position experiment contributed 96 separate requests. Recorded response costs were \$11.424 for the cup, \$5.441 for the league, \$1.352 for the fixed positions and \$0.111 for the six additional games. The OpenRouter key's cumulative usage increased by \$19.228. We charged the entire increase to the study. The \$0.899 difference from saved responses is unattributed. It includes a period with transport timeouts and an early pause when endpoint pricing exceeded the initial reservation.
+Across 48 games we verified 1,190 model moves against the saved records and PGNs. The two-position experiment contributed 96 separate requests. Recorded costs in US dollars were 11.424 for the cup, 5.441 for the league, 1.352 for the fixed positions and 0.111 for the six additional games. We charged the entire increase in OpenRouter key usage of USD 19.228 to the study. The USD 0.899 difference from saved responses is unattributed. It includes a period with transport timeouts and an early pause when endpoint pricing exceeded the initial reservation.
 
 The study bundle contains game histories, response metadata without raw answers, provider revisions, prompts, the budget policy and analysis tables. With Python 3.13, the locked project and a Stockfish 16 executable matching the recorded digest, run the offline commands in the repository README. The scripts in \texttt{studies/knockout} rebuild the bracket, figures, engine decisions and comparisons without new model calls. Chessboard art uses Cburnett pieces rendered through python-chess.
 

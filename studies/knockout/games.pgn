@@ -1,0 +1,623 @@
+[Event "r1-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Kimi K3.2 Flash"]
+[Black "Step 5"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Bb5+ { [%emt 0:00:01.383] } 9... Nfd7 { [%emt 0:00:00.302] } 10. Nd5 { [%emt 0:00:01.583] } 10... axb5 { [%emt 0:00:00.252] } 11. Nc7+ { [%emt 0:00:01.131] } 11... Qxc7 { [%emt 0:00:00.147] } 12. Ba7 { [%emt 0:00:01.48] } 12... Qxc2 { [%emt 0:00:00.179] } 13. Qxc2 { [%emt 0:00:00.798] } 13... Bxb3 { [%emt 0:00:00.466] } 14. Bxb8 { [%emt 0:00:02.734] } 14... Bxc2 { [%emt 0:00:00.215] } 15. Bxd6 { [%emt 0:00:01.795] } 15... Bb1 { [%emt 0:00:00.233] } 16. Rxb1 { [%emt 0:00:01.083] } 16... Bxd6 { [%emt 0:00:00.388] } 17. Rd1 { [%emt 0:00:01.13] } 17... O-O-O { [%emt 0:00:00.291] } 18. Rd5 { [%emt 0:00:03.548] } 18... Ba3 { [%emt 0:00:00.2] } 19. Rxb5 { [%emt 0:00:01.982] } 19... Nb6 { [%emt 0:00:00.276] } 20. Rxb6 { [%emt 0:00:01.479] } 20... Bb4+ { [%emt 0:00:00.354] } 21. Rxb4 { [%emt 0:00:01.362] } 21... Rd1+ { [%emt 0:00:00.301] } 22. Kxd1 { [%emt 0:00:01.117] } 22... Rd8+ { [%emt 0:00:00.174] } 23. Kc2 { [%emt 0:00:03.258] } 23... Rd4 { [%emt 0:00:00.188] } 24. Rxd4 { [%emt 0:00:02.103] } 24... exd4 { [%emt 0:00:00.196] } 25. Rd1 { [%emt 0:00:01.914] } 25... d3+ { [%emt 0:00:00.183] } 26. Rxd3 { [%emt 0:00:00.932] } 26... f5 { [%emt 0:00:00.157] } 27. exf5 { [%emt 0:00:01.709] } 27... b5 { [%emt 0:00:00.194] } 28. Rd8+ { [%emt 0:00:01.994] } 28... Kb7 { [%emt 0:00:00.174] } 1/2-1/2
+
+[Event "r1-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Step 5"]
+[Black "Kimi K3.2 Flash"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd4 { [%emt 0:00:00.462] } 9... b5 { [%emt 0:00:01.357] } 10. Nxe6 { [%emt 0:00:00.539] } 10... fxe6 { [%emt 0:00:01.413] } 11. Bb6 { [%emt 0:00:00.257] } 11... Qxb6 { [%emt 0:00:01.614] } 12. Kd2 { [%emt 0:00:00.487] } 12... Nxe4+ { [%emt 0:00:01.681] } 13. fxe4 { [%emt 0:00:00.204] } 13... Qf2+ { [%emt 0:00:01.776] } 14. Ne2 { [%emt 0:00:00.176] } 14... Qxe2+ { [%emt 0:00:01.536] } 15. Qxe2 { [%emt 0:00:00.294] } 15... O-O { [%emt 0:00:01.665] } 16. Ke3 { [%emt 0:00:00.186] } 16... Rf3+ { [%emt 0:00:01.697] } 17. Kxf3 { [%emt 0:00:00.232] } 17... Nc6 { [%emt 0:00:02.591] } 18. Qe3 { [%emt 0:00:00.174] } 18... Bg5 { [%emt 0:00:02.892] } 19. Bxb5 { [%emt 0:00:00.203] } 19... Nd4+ { [%emt 0:00:01.87] } 20. Kf2 { [%emt 0:00:00.486] } 20... Bxe3+ { [%emt 0:00:01.989] } 21. Kxe3 { [%emt 0:00:00.635] } 21... Nxb5 { [%emt 0:00:01.135] } 22. Raf1 { [%emt 0:00:00.197] } 22... Nc3 { [%emt 0:00:01.686] } 23. Kf2 { [%emt 0:00:00.27] } 23... Nxe4+ { [%emt 0:00:02.664] } 24. Ke3 { [%emt 0:00:00.198] } 24... Nd2 { [%emt 0:00:03.193] } 25. Kxd2 { [%emt 0:00:00.574] } 25... Rc8 { [%emt 0:00:02.406] } 26. Rf7 { [%emt 0:00:00.497] } 26... Rxc2+ { [%emt 0:00:01.309] } 27. Ke3 { [%emt 0:00:00.183] } 27... Rc7 { [%emt 0:00:02.126] } 28. Rf8+ { [%emt 0:00:00.219] } 28... Kxf8 { [%emt 0:00:00.79] } 1/2-1/2
+
+[Event "r1-m2"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Ergo 1.0"]
+[Black "HY4.1 Flash"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:10.698] } 1-0
+
+[Event "r1-m2"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "HY4.1 Flash"]
+[Black "Ergo 1.0"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 0-1
+
+[Event "r1-m3"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "MiniMax M4"]
+[Black "Mistral 5 Flash"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Bc4 { [%emt 0:00:00.41] } 9... Bxc4 { [%emt 0:00:16.534] } 10. Qxd6 { [%emt 0:00:54.025] } 1-0
+
+[Event "r1-m3"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Mistral 5 Flash"]
+[Black "MiniMax M4"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:07.023] } 9... O-O { [%emt 0:00:01.993] } 10. O-O-O { [%emt 0:01:05.817] } 10... Nc6 { [%emt 0:00:00.881] } 0-1
+
+[Event "r1-m4"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "GLM 5.4"]
+[Black "GPT-6.3 Astra"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. f4 { [%emt 0:00:08.862] } 9... Ng4 { [%emt 0:00:11.232] } 10. Qxg4 { [%emt 0:00:04.639] } 10... Bxg4 { [%emt 0:00:02.492] } 11. Rg1 { [%emt 0:00:53.571] } 11... exf4 { [%emt 0:00:05.001] } 12. Bxf4 { [%emt 0:00:12.778] } 12... Bh4+ { [%emt 0:00:03.757] } 13. Bg3 { [%emt 0:00:33.143] } 13... Bxg3+ { [%emt 0:00:06.944] } 14. hxg3 { [%emt 0:00:05.456] } 14... Qb6 { [%emt 0:00:04.971] } 15. Nd5 { [%emt 0:00:12.376] } 15... Qxg1 { [%emt 0:00:05.276] } 16. Ne7 { [%emt 0:00:00.622] } 16... Qe3+ { [%emt 0:00:05.189] } 17. Be2 { [%emt 0:00:00.339] } 17... Qxe2# { [%emt 0:00:02.393] } 0-1
+
+[Event "r1-m4"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "GPT-6.3 Astra"]
+[Black "GLM 5.4"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:01.932] } 9... d5 { [%emt 0:00:06.539] } 10. exd5 { [%emt 0:00:05.253] } 10... Nxd5 { [%emt 0:00:09.177] } 11. O-O-O { [%emt 0:00:05.697] } 11... Nxc3 { [%emt 0:00:27.432] } 12. Qxc3 { [%emt 0:00:04.092] } 12... Bxb3 { [%emt 0:01:38.906] } 13. Rxd8+ { [%emt 0:00:06.358] } 13... Bxd8 { [%emt 0:00:05.948] } 14. Qxb3 { [%emt 0:00:08.197] } 14... b5 { [%emt 0:01:03.885] } 15. Qd5 { [%emt 0:00:07.525] } 15... Bg5 { [%emt 0:00:36.851] } 16. Bxg5 { [%emt 0:00:08.554] } 16... Nc6 { [%emt 0:00:02.475] } 17. Qxc6+ { [%emt 0:00:05.203] } 17... Kf8 { [%emt 0:00:01.125] } 18. Qxa8# { [%emt 0:00:03.082] } 1-0
+
+[Event "r1-m5"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Claude Opus 5.6"]
+[Black "Grok 4.7"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:01.238] } 9... O-O { [%emt 0:00:08.346] } 10. O-O-O { [%emt 0:00:01.437] } 10... Nbd7 { [%emt 0:00:26.557] } 11. g4 { [%emt 0:00:01.457] } 11... b5 { [%emt 0:02:06.559] } 12. g5 { [%emt 0:00:01.55] } 12... Ne8 { [%emt 0:02:30.212] } 13. h4 { [%emt 0:00:08.246] } 13... Rc8 { [%emt 0:01:33.304] } 14. Kb1 { [%emt 0:00:05.832] } 14... b4 { [%emt 0:01:04.917] } 15. Nd5 { [%emt 0:00:04.915] } 15... Bxd5 { [%emt 0:03:38.919] } 16. exd5 { [%emt 0:00:05.365] } 16... Nc5 { [%emt 0:01:44.118] } 17. Qxb4 { [%emt 0:00:14.235] } 17... a5 { [%emt 0:00:59.184] } 18. Qa3 { [%emt 0:00:16.516] } 18... a4 { [%emt 0:02:29.118] } 19. Nxc5 { [%emt 0:00:08.905] } 19... Qa5 { [%emt 0:01:32.85] } 20. Nxa4 { [%emt 0:00:09.339] } 20... Nc7 { [%emt 0:03:55.093] } 21. Bb6 { [%emt 0:00:11.811] } 21... Qa8 { [%emt 0:01:12.697] } 22. Bc4 { [%emt 0:00:19.066] } 22... Nxd5 { [%emt 0:08:03.781] } 23. Bxd5 { [%emt 0:00:14.583] } 23... Qa6 { [%emt 0:04:20.392] } 24. Qb3 { [%emt 0:00:14.232] } 24... Qe2 { [%emt 0:05:25.737] } 25. Qd3 { [%emt 0:00:16.569] } 25... Qxd3 { [%emt 0:02:45.233] } 26. Rxd3 { [%emt 0:00:04.845] } 26... Rfd8 { [%emt 0:04:41.812] } 27. Bxd8 { [%emt 0:00:05.507] } 27... Rxd8 { [%emt 0:00:58.67] } 28. Rc3 { [%emt 0:00:06.544] } 28... Ra8 { [%emt 0:04:56.548] } 1/2-1/2
+
+[Event "r1-m5"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Grok 4.7"]
+[Black "Claude Opus 5.6"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:24.087] } 9... O-O { [%emt 0:00:01.458] } 10. O-O-O { [%emt 0:00:33.126] } 10... Nbd7 { [%emt 0:00:01.708] } 11. g4 { [%emt 0:02:23.171] } 11... b5 { [%emt 0:00:01.481] } 12. Nd5 { [%emt 0:01:21.546] } 12... Bxd5 { [%emt 0:00:05.902] } 13. exd5 { [%emt 0:00:27.695] } 13... Nb6 { [%emt 0:00:08.129] } 14. g5 { [%emt 0:01:03.558] } 14... Nfxd5 { [%emt 0:00:11.16] } 15. Bxb6 { [%emt 0:03:35.124] } 15... Nxb6 { [%emt 0:00:07.793] } 16. g6 { [%emt 0:03:44.651] } 16... Bg5 { [%emt 0:00:08.622] } 17. f4 { [%emt 0:04:14.246] } 17... Bxf4 { [%emt 0:00:11.875] } 18. Qxf4 { [%emt 0:02:45.062] } 18... exf4 { [%emt 0:00:05.323] } 19. gxh7+ { [%emt 0:06:32.093] } 19... Kxh7 { [%emt 0:00:07.119] } 20. Bd3+ { [%emt 0:01:19.605] } 20... g6 { [%emt 0:00:06.358] } 21. Be4 { [%emt 0:03:42.762] } 21... Rc8 { [%emt 0:00:10.184] } 22. Rhf1 { [%emt 0:03:39.424] } 22... Qg5 { [%emt 0:00:07.474] } 23. Rxd6 { [%emt 0:05:38.106] } 23... Nc4 { [%emt 0:00:15.869] } 24. Rd5 { [%emt 0:05:38.41] } 24... Qf6 { [%emt 0:00:12.897] } 25. Re1 { [%emt 0:09:22.347] } 25... Qxb2+ { [%emt 0:00:09.291] } 26. Kd1 { [%emt 0:00:04.55] } 26... Ne3+ { [%emt 0:00:11.569] } 27. Ke2 { [%emt 0:03:11.789] } 27... Rxc2+ { [%emt 0:00:14.128] } 28. Rd2 { [%emt 0:08:07.981] } 28... Rxd2+ { [%emt 0:00:10.424] } 1/2-1/2
+
+[Event "r1-m6"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "MiMo V2.6 Flash"]
+[Black "Muse Glimmer 1.5"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:10.028] } 9... Nc6 { [%emt 0:00:09.942] } 10. O-O-O { [%emt 0:00:02.805] } 10... Nd5 { [%emt 0:00:06.678] } 0-1
+
+[Event "r1-m6"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Muse Glimmer 1.5"]
+[Black "MiMo V2.6 Flash"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. f4 { [%emt 0:00:11.86] } 1-0
+
+[Event "r1-m7"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Gemini 4 Carbon"]
+[Black "Qwen4 Max"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:06.766] } 9... Nbd7 { [%emt 0:00:17.879] } 10. O-O-O { [%emt 0:00:10.931] } 10... O-O { [%emt 0:00:33.337] } 11. g4 { [%emt 0:00:04.457] } 11... b5 { [%emt 0:00:18.886] } 12. g5 { [%emt 0:00:13.082] } 12... b4 { [%emt 0:00:25.286] } 13. Ne2 { [%emt 0:00:13.208] } 13... Ne8 { [%emt 0:00:33.38] } 14. f4 { [%emt 0:00:16.32] } 14... a5 { [%emt 0:01:10.934] } 15. f5 { [%emt 0:00:23.322] } 15... Bxb3 { [%emt 0:03:30.997] } 16. cxb3 { [%emt 0:00:19.195] } 16... a4 { [%emt 0:01:16.586] } 17. Kb1 { [%emt 0:00:22.918] } 1-0
+
+[Event "r1-m7"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Qwen4 Max"]
+[Black "Gemini 4 Carbon"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:06.133] } 9... O-O { [%emt 0:00:12.449] } 10. O-O-O { [%emt 0:00:48.031] } 10... Nbd7 { [%emt 0:00:11.457] } 11. g4 { [%emt 0:00:23.214] } 11... b5 { [%emt 0:00:07.831] } 12. g5 { [%emt 0:00:34.315] } 12... b4 { [%emt 0:00:16.434] } 13. Ne2 { [%emt 0:04:08.768] } 13... Ne8 { [%emt 0:00:16.642] } 0-1
+
+[Event "r1-m8"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Intellect 4"]
+[Black "DeepSeek V4.1 Flash"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd5 { [%emt 0:00:47.058] } 9... Nxd5 { [%emt 0:00:26.272] } 10. exd5 { [%emt 0:01:48.643] } 1-0
+
+[Event "r1-m8"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "DeepSeek V4.1 Flash"]
+[Black "Intellect 4"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:01:05.892] } 9... O-O { [%emt 0:01:36.075] } 10. O-O-O { [%emt 0:00:42.751] } 10... b5 { [%emt 0:01:37.08] } 0-1
+
+[Event "r2-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Kimi K3.2 Flash"]
+[Black "Ergo 1.0"]
+[Result "0-1"]
+[Opening "Queens Gambit"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Nxd5 { [%emt 0:00:01.639] } 10... Bd6 { [%emt 0:00:00.288] } 11. Ne7+ { [%emt 0:00:01.961] } 11... Bxe7 { [%emt 0:00:43.066] } 12. Bxe7 { [%emt 0:00:01.913] } 12... Qxe7 { [%emt 0:00:25.23] } 13. d5 { [%emt 0:00:01.489] } 13... exd5 { [%emt 0:00:00.408] } 14. Bxd5 { [%emt 0:00:01.337] } 14... cxd5 { [%emt 0:01:08.805] } 15. O-O { [%emt 0:00:01.127] } 15... Qe5 { [%emt 0:01:53.269] } 16. Qxd5 { [%emt 0:00:01.611] } 16... Qxd5 { [%emt 0:00:16.149] } 17. Rc5 { [%emt 0:00:01.761] } 17... Nxc5 { [%emt 0:00:37.093] } 18. Rc1 { [%emt 0:00:02.343] } 18... Qd1+ { [%emt 0:01:51.404] } 19. Rxd1 { [%emt 0:00:00.838] } 19... Bd7 { [%emt 0:00:32.075] } 20. Rd6 { [%emt 0:00:01.288] } 20... Rad8 { [%emt 0:00:00.424] } 21. Rxd7 { [%emt 0:00:01.117] } 21... Rxd7 { [%emt 0:01:45.37] } 22. Ne5 { [%emt 0:00:02.471] } 22... Rd1# { [%emt 0:00:12.682] } 0-1
+
+[Event "r2-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Ergo 1.0"]
+[Black "Kimi K3.2 Flash"]
+[Result "0-1"]
+[Opening "Queens Gambit"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Nxd5 { [%emt 0:00:00.439] } 10... cxd5 { [%emt 0:00:00.921] } 11. O-O { [%emt 0:00:33.051] } 11... dxc4 { [%emt 0:00:02.167] } 12. Rxc4 { [%emt 0:02:03.133] } 12... Bxg5 { [%emt 0:00:01.373] } 13. Nxg5 { [%emt 0:02:43.118] } 13... Qxg5 { [%emt 0:00:02.145] } 14. f4 { [%emt 0:01:47.307] } 14... Qxf4 { [%emt 0:00:02.622] } 15. exf4 { [%emt 0:00:00.316] } 15... e5 { [%emt 0:00:01.837] } 0-1
+
+[Event "r2-m2"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "MiniMax M4"]
+[Black "GPT-6.3 Astra"]
+[Result "0-1"]
+[Opening "Queens Gambit"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Nxd5 { [%emt 0:00:00.522] } 10... exd5 { [%emt 0:00:04.01] } 11. Bxe7 { [%emt 0:00:37.799] } 11... Qxe7 { [%emt 0:00:03.142] } 12. Bxd5 { [%emt 0:00:00.542] } 12... cxd5 { [%emt 0:00:12.928] } 13. O-O { [%emt 0:00:06.419] } 13... Nf6 { [%emt 0:00:03.34] } 14. Ne5 { [%emt 0:01:24.925] } 14... Bf5 { [%emt 0:00:03.76] } 15. Nc6 { [%emt 0:00:00.436] } 15... bxc6 { [%emt 0:00:01.95] } 16. Rxc6 { [%emt 0:00:26.685] } 16... Qb7 { [%emt 0:00:04.742] } 17. Rxf6 { [%emt 0:01:56.361] } 17... gxf6 { [%emt 0:00:03.768] } 18. Qb3 { [%emt 0:00:00.758] } 18... Qxb3 { [%emt 0:00:03.891] } 19. axb3 { [%emt 0:00:05.89] } 19... Rfb8 { [%emt 0:00:04.673] } 20. Rc1 { [%emt 0:00:00.718] } 20... Rxb3 { [%emt 0:00:02.967] } 21. Rc8+ { [%emt 0:00:00.354] } 21... Rxc8 { [%emt 0:00:02.803] } 22. f3 { [%emt 0:00:55.404] } 22... Rxb2 { [%emt 0:00:05.365] } 23. e4 { [%emt 0:00:40.949] } 23... Rc1# { [%emt 0:00:02.492] } 0-1
+
+[Event "r2-m2"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "GPT-6.3 Astra"]
+[Black "MiniMax M4"]
+[Result "1-0"]
+[Opening "Queens Gambit"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 { [%emt 0:00:02.856] } 10... Qxe7 { [%emt 0:00:03.185] } 11. O-O { [%emt 0:00:03.438] } 11... Nb4 { [%emt 0:00:00.529] } 12. a3 { [%emt 0:00:05.454] } 12... Nb6 { [%emt 0:00:00.559] } 13. axb4 { [%emt 0:00:06.594] } 13... Nxc4 { [%emt 0:00:29.621] } 14. Qb3 { [%emt 0:00:04.035] } 14... e5 { [%emt 0:00:01.356] } 15. Qxc4 { [%emt 0:00:02.803] } 15... exd4 { [%emt 0:00:00.402] } 16. Nxd4 { [%emt 0:00:06.132] } 16... Qc5 { [%emt 0:00:00.793] } 17. bxc5 { [%emt 0:00:01.876] } 1-0
+
+[Event "r2-m3"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Claude Opus 5.6"]
+[Black "Muse Glimmer 1.5"]
+[Result "1-0"]
+[Opening "Queens Gambit"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 { [%emt 0:00:01.476] } 10... Nxe7 { [%emt 0:00:02.662] } 11. O-O { [%emt 0:00:01.33] } 11... Qb6 { [%emt 0:00:20.175] } 12. Qe2 { [%emt 0:00:04.091] } 12... Ng6 { [%emt 0:00:11.822] } 13. Rfd1 { [%emt 0:00:04.765] } 13... Nde5 { [%emt 0:00:14.13] } 14. dxe5 { [%emt 0:00:05.238] } 14... f6 { [%emt 0:01:07.303] } 15. Ne4 { [%emt 0:00:13.2] } 15... Nxe5 { [%emt 0:00:37.335] } 16. Nxe5 { [%emt 0:00:07.081] } 16... fxe5 { [%emt 0:00:44.467] } 17. Ng5 { [%emt 0:00:13.823] } 17... Qd4 { [%emt 0:01:58.528] } 18. exd4 { [%emt 0:00:05.323] } 18... Rf5 { [%emt 0:00:07.577] } 19. Nxe6 { [%emt 0:00:12.185] } 19... Bxe6 { [%emt 0:00:12.287] } 20. Bxe6+ { [%emt 0:00:05.016] } 20... Rf7 { [%emt 0:00:02.943] } 21. Bxf7+ { [%emt 0:00:05.876] } 21... Kxf7 { [%emt 0:00:03.262] } 22. dxe5 { [%emt 0:00:07.372] } 22... Re8 { [%emt 0:00:44.619] } 23. Rd7+ { [%emt 0:00:10.082] } 23... Re7 { [%emt 0:00:52.811] } 24. Qc4+ { [%emt 0:00:11.469] } 24... Kg6 { [%emt 0:00:04.709] } 25. Rxe7 { [%emt 0:00:06.179] } 25... b5 { [%emt 0:00:41.024] } 26. Qg4+ { [%emt 0:00:14.232] } 26... Kh6 { [%emt 0:00:00.624] } 27. Rxc6+ { [%emt 0:00:09.922] } 27... g6 { [%emt 0:00:02.317] } 28. Qh4# { [%emt 0:00:04.645] } 1-0
+
+[Event "r2-m3"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Muse Glimmer 1.5"]
+[Black "Claude Opus 5.6"]
+[Result "0-1"]
+[Opening "Queens Gambit"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Ne5 { [%emt 0:00:44.787] } 10... Bxg5 { [%emt 0:00:08.863] } 11. Bxd5 { [%emt 0:01:33.755] } 11... exd5 { [%emt 0:00:06.739] } 12. Nxd7 { [%emt 0:00:51.913] } 12... Qxd7 { [%emt 0:00:01.536] } 13. f4 { [%emt 0:00:08.711] } 13... Bh4+ { [%emt 0:00:05.827] } 14. Kf1 { [%emt 0:00:45.623] } 14... Qe7 { [%emt 0:00:09.055] } 15. f5 { [%emt 0:00:57.319] } 15... Qxe3 { [%emt 0:00:11.592] } 16. Nxd5 { [%emt 0:00:30.308] } 16... Qf2# { [%emt 0:00:04.915] } 0-1
+
+[Event "r2-m4"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Gemini 4 Carbon"]
+[Black "Intellect 4"]
+[Result "1-0"]
+[Opening "Queens Gambit"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 10. Bxe7 { [%emt 0:00:08.91] } 1-0
+
+[Event "r2-m4"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "Intellect 4"]
+[Black "Gemini 4 Carbon"]
+[Result "0-1"]
+[Opening "Queens Gambit"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 7. Rc1 c6 8. Bd3 dxc4 9. Bxc4 Nd5 0-1
+
+[Event "r3-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "1"]
+[White "Ergo 1.0"]
+[Black "GPT-6.3 Astra"]
+[Result "0-1"]
+[Opening "Ruy Lopez"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 { [%emt 0:00:03.15] } 10... Nbd7 { [%emt 0:00:02.252] } 11. Nbd2 { [%emt 0:00:02.466] } 11... Bb7 { [%emt 0:00:02.026] } 12. Bc2 { [%emt 0:00:12.001] } 12... Re8 { [%emt 0:00:02.017] } 13. Nf1 { [%emt 0:00:03.758] } 13... Bf8 { [%emt 0:00:02.162] } 14. Bg5 { [%emt 0:00:00.349] } 14... h6 { [%emt 0:00:04.559] } 15. Bh4 { [%emt 0:00:31.384] } 15... g6 { [%emt 0:00:04.038] } 16. a4 { [%emt 0:01:02.886] } 16... Bg7 { [%emt 0:00:08.173] } 17. dxe5 { [%emt 0:00:28.158] } 17... Nxe5 { [%emt 0:00:06.398] } 0-1
+
+[Event "r3-m1"]
+[Site "?"]
+[Date "2026.12.29"]
+[Round "2"]
+[White "GPT-6.3 Astra"]
+[Black "Ergo 1.0"]
+[Result "1-0"]
+[Opening "Ruy Lopez"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 { [%emt 0:00:02.127] } 10... Nbd7 { [%emt 0:00:02.251] } 11. Nbd2 { [%emt 0:00:02.765] } 11... Bb7 { [%emt 0:00:00.408] } 12. Bc2 { [%emt 0:00:03.307] } 12... Re8 { [%emt 0:00:29.168] } 13. Nf1 { [%emt 0:00:01.934] } 13... Bf8 { [%emt 0:00:05.016] } 14. Ng3 { [%emt 0:00:02.97] } 14... g6 { [%emt 0:00:05.216] } 15. a4 { [%emt 0:00:05.124] } 15... c5 { [%emt 0:00:02.969] } 16. d5 { [%emt 0:00:06.247] } 16... c4 { [%emt 0:00:18.392] } 17. Bg5 { [%emt 0:00:06.62] } 17... h6 { [%emt 0:00:31.684] } 18. Be3 { [%emt 0:00:04.177] } 18... Kh7 { [%emt 0:00:00.36] } 19. Qd2 { [%emt 0:00:13.877] } 19... Nxe4 { [%emt 0:00:00.338] } 20. Nxe4 { [%emt 0:00:06.28] } 20... Bxd5 { [%emt 0:00:32.031] } 21. Qxd5 { [%emt 0:00:05.728] } 21... Qg5 { [%emt 0:01:27.867] } 22. Nexg5+ { [%emt 0:00:14.436] } 22... Kg7 { [%emt 0:00:00.318] } 23. Qxf7+ { [%emt 0:00:03.542] } 23... Kh8 { [%emt 0:00:01.588] } 24. Qh7# { [%emt 0:00:02.684] } 1-0
+
+[Event "r3-m2"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Claude Opus 5.6"]
+[Black "Gemini 4 Carbon"]
+[Result "1/2-1/2"]
+[Opening "Ruy Lopez"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 { [%emt 0:00:01.213] } 10... Nbd7 { [%emt 0:00:07.731] } 11. Nbd2 { [%emt 0:00:01.343] } 11... Bb7 { [%emt 0:00:05.875] } 12. Bc2 { [%emt 0:00:00.923] } 12... Re8 { [%emt 0:00:05.834] } 13. Nf1 { [%emt 0:00:01.33] } 13... Bf8 { [%emt 0:00:05.836] } 14. Ng3 { [%emt 0:00:01.328] } 14... g6 { [%emt 0:00:08.911] } 15. a4 { [%emt 0:00:01.127] } 15... c5 { [%emt 0:00:10.904] } 16. d5 { [%emt 0:00:01.116] } 16... c4 { [%emt 0:00:11.631] } 17. Bg5 { [%emt 0:00:01.535] } 17... h6 { [%emt 0:00:26.418] } 18. Be3 { [%emt 0:00:01.298] } 18... Nc5 { [%emt 0:01:03.314] } 19. Qd2 { [%emt 0:00:04.402] } 19... Kh7 { [%emt 0:00:19.659] } 20. Nh2 { [%emt 0:00:10.035] } 20... Qc7 { [%emt 0:00:20.069] } 21. Ng4 { [%emt 0:00:11.262] } 21... Nxg4 { [%emt 0:04:17.933] } 22. hxg4 { [%emt 0:00:05.427] } 22... Bc8 { [%emt 0:00:27.758] } 23. f3 { [%emt 0:00:09.31] } 23... Bd7 { [%emt 0:02:35.332] } 24. Kf2 { [%emt 0:00:06.962] } 24... bxa4 { [%emt 0:04:21.107] } 25. Rh1 { [%emt 0:00:09.475] } 25... Bg7 { [%emt 0:03:26.887] } 26. Bxh6 { [%emt 0:00:14.64] } 26... Rh8 { [%emt 0:02:20.077] } 27. Bxg7+ { [%emt 0:00:14.129] } 27... Kxg7 { [%emt 0:00:15.133] } 28. Nf5+ { [%emt 0:00:12.572] } 28... Bxf5 { [%emt 0:00:12.228] } 29. gxf5 { [%emt 0:00:08.396] } 29... Qb6 { [%emt 0:00:19.966] } 1/2-1/2
+
+[Event "r3-m2"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Gemini 4 Carbon"]
+[Black "Claude Opus 5.6"]
+[Result "1/2-1/2"]
+[Opening "Ruy Lopez"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 { [%emt 0:00:04.591] } 10... Nbd7 { [%emt 0:00:01.331] } 11. Nbd2 { [%emt 0:00:07.674] } 11... Bb7 { [%emt 0:00:01.335] } 12. Bc2 { [%emt 0:00:21.999] } 12... Re8 { [%emt 0:00:01.039] } 13. Nf1 { [%emt 0:00:08.246] } 13... Bf8 { [%emt 0:00:05.524] } 14. Ng3 { [%emt 0:00:14.489] } 14... g6 { [%emt 0:00:01.333] } 15. a4 { [%emt 0:00:11.542] } 15... c5 { [%emt 0:00:01.871] } 16. d5 { [%emt 0:00:09.215] } 16... c4 { [%emt 0:00:02.867] } 17. Bg5 { [%emt 0:00:16.382] } 17... h6 { [%emt 0:00:01.331] } 18. Be3 { [%emt 0:00:10.341] } 18... Nc5 { [%emt 0:00:04.402] } 19. Qd2 { [%emt 0:03:05.744] } 19... h5 { [%emt 0:00:07.679] } 20. Bg5 { [%emt 0:00:23.449] } 20... Be7 { [%emt 0:00:05.022] } 21. Be3 { [%emt 0:01:42.902] } 21... Qc7 { [%emt 0:00:07.986] } 22. Bg5 { [%emt 0:04:21.928] } 22... Nh7 { [%emt 0:00:14.77] } 23. Bxe7 { [%emt 0:00:23.84] } 23... Qxe7 { [%emt 0:00:07.864] } 24. Ra3 { [%emt 0:03:05.96] } 24... Nf6 { [%emt 0:00:11.468] } 25. Qh6 { [%emt 0:00:53.688] } 25... Qf8 { [%emt 0:00:07.85] } 26. Qg5 { [%emt 0:00:50.685] } 26... Qg7 { [%emt 0:00:18.726] } 27. Rea1 { [%emt 0:01:50.701] } 27... Nh7 { [%emt 0:00:16.894] } 28. Qe3 { [%emt 0:00:27.851] } 28... Nf6 { [%emt 0:00:10.97] } 29. b4 { [%emt 0:00:21.898] } 29... cxb3 { [%emt 0:00:11.878] } 1/2-1/2
+
+[Event "r4-m1"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "GPT-6.3 Astra"]
+[Black "Gemini 4 Carbon"]
+[Result "1/2-1/2"]
+[Opening "Kings Indian"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. b4 { [%emt 0:00:02.427] } 9... a5 { [%emt 0:00:20.683] } 10. Ba3 { [%emt 0:00:04.01] } 10... axb4 { [%emt 0:00:17.312] } 11. Bxb4 { [%emt 0:00:02.662] } 11... Nd7 { [%emt 0:00:19.147] } 12. a4 { [%emt 0:00:07.884] } 12... f5 { [%emt 0:00:11.263] } 13. Ng5 { [%emt 0:00:06.554] } 13... Nf6 { [%emt 0:00:22.076] } 14. c5 { [%emt 0:00:07.399] } 14... h6 { [%emt 0:03:30.833] } 15. Ne6 { [%emt 0:00:06.59] } 15... Bxe6 { [%emt 0:00:07.514] } 16. dxe6 { [%emt 0:00:02.391] } 16... fxe4 { [%emt 0:00:41.368] } 17. cxd6 { [%emt 0:00:05.937] } 17... cxd6 { [%emt 0:00:30.001] } 18. Bxd6 { [%emt 0:00:07.884] } 18... Re8 { [%emt 0:01:10.243] } 19. Bb5 { [%emt 0:00:10.239] } 19... Nc6 { [%emt 0:01:30.353] } 20. e7 { [%emt 0:00:08.801] } 20... Qd7 { [%emt 0:04:09.91] } 21. Qb3+ { [%emt 0:00:18.499] } 21... Kh8 { [%emt 0:00:32.472] } 22. Rad1 { [%emt 0:00:13.956] } 22... Qf5 { [%emt 0:01:37.779] } 23. Bxc6 { [%emt 0:00:17.303] } 23... bxc6 { [%emt 0:00:16.486] } 24. Qf7 { [%emt 0:00:15.46] } 24... Ng8 { [%emt 0:00:45.689] } 25. Qxf5 { [%emt 0:00:09.783] } 25... gxf5 { [%emt 0:00:09.6] } 26. Bc5 { [%emt 0:00:09.516] } 26... Nxe7 { [%emt 0:00:13.364] } 27. Rd7 { [%emt 0:00:06.21] } 27... Nd5 { [%emt 0:00:27.682] } 28. Nxd5 { [%emt 0:00:05.222] } 28... cxd5 { [%emt 0:00:15.256] } 1/2-1/2
+
+[Event "r4-m1"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Gemini 4 Carbon"]
+[Black "GPT-6.3 Astra"]
+[Result "1/2-1/2"]
+[Opening "Kings Indian"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. b4 { [%emt 0:00:11.953] } 9... Nh5 { [%emt 0:00:03.377] } 10. Re1 { [%emt 0:00:11.264] } 10... f5 { [%emt 0:00:05.324] } 11. Ng5 { [%emt 0:00:08.804] } 11... Nf6 { [%emt 0:00:05.222] } 12. Bf3 { [%emt 0:00:19.353] } 12... h6 { [%emt 0:00:10.137] } 13. Ne6 { [%emt 0:00:13.823] } 13... Bxe6 { [%emt 0:00:02.663] } 14. dxe6 { [%emt 0:00:11.171] } 14... Qc8 { [%emt 0:00:11.468] } 15. Nd5 { [%emt 0:00:13.925] } 15... Nexd5 { [%emt 0:00:19.242] } 16. cxd5 { [%emt 0:00:25.467] } 16... fxe4 { [%emt 0:00:07.264] } 17. Bxe4 { [%emt 0:00:34.652] } 17... Nxe4 { [%emt 0:00:05.222] } 18. Rxe4 { [%emt 0:00:15.665] } 18... c6 { [%emt 0:00:11.474] } 19. dxc6 { [%emt 0:01:20.622] } 19... Qxc6 { [%emt 0:00:07.534] } 20. Re2 { [%emt 0:01:21.094] } 20... e4 { [%emt 0:00:13.307] } 21. Bb2 { [%emt 0:00:28.268] } 21... Bxb2 { [%emt 0:00:08.806] } 22. Rxb2 { [%emt 0:00:16.792] } 22... e3 { [%emt 0:00:10.034] } 23. fxe3 { [%emt 0:00:26.566] } 23... Qc3 { [%emt 0:00:08.659] } 24. Qb3 { [%emt 0:01:19.32] } 24... Qxb3 { [%emt 0:00:06.576] } 25. Rxb3 { [%emt 0:00:17.451] } 25... Rae8 { [%emt 0:00:06.109] } 26. Rd1 { [%emt 0:00:49.662] } 26... Rxe6 { [%emt 0:00:04.198] } 27. Rc1 { [%emt 0:01:09.731] } 27... Rf7 { [%emt 0:00:07.372] } 28. Rd3 { [%emt 0:00:36.452] } 28... Rfe7 { [%emt 0:00:05.426] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Ergo 1.0"]
+[Black "GPT-6.3 Astra"]
+[Result "0-1"]
+[Opening "French Winawer"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:11.614] } 9... c4 { [%emt 0:00:08.797] } 10. Ke2 { [%emt 0:00:00.289] } 10... f6 { [%emt 0:00:09.278] } 11. exf6 { [%emt 0:01:15.434] } 11... gxf6 { [%emt 0:00:03.952] } 0-1
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "GPT-6.3 Astra"]
+[Black "Ergo 1.0"]
+[Result "1-0"]
+[Opening "French Winawer"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:05.185] } 9... c4 { [%emt 0:00:25.894] } 10. Be2 { [%emt 0:00:04.309] } 10... Bd7 { [%emt 0:00:11.234] } 11. O-O { [%emt 0:00:04.096] } 11... O-O-O { [%emt 0:00:57.689] } 12. Qb1 { [%emt 0:00:09.396] } 1-0
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Ergo 1.0"]
+[Black "Claude Opus 5.6"]
+[Result "0-1"]
+[Opening "French Winawer"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:27.464] } 9... Bd7 { [%emt 0:00:01.336] } 10. Ke2 { [%emt 0:00:39.124] } 10... f6 { [%emt 0:00:05.646] } 11. exf6 { [%emt 0:00:00.307] } 11... gxf6 { [%emt 0:00:01.443] } 0-1
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Claude Opus 5.6"]
+[Black "Ergo 1.0"]
+[Result "1-0"]
+[Opening "French Winawer"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:01.183] } 9... Bd7 { [%emt 0:02:12.313] } 10. Be2 { [%emt 0:00:01.128] } 10... f6 { [%emt 0:01:01.742] } 11. O-O { [%emt 0:00:01.228] } 11... O-O-O { [%emt 0:00:49.456] } 12. c4 { [%emt 0:00:01.304] } 12... fxe5 { [%emt 0:00:00.343] } 13. Bxa5 { [%emt 0:00:05.139] } 13... Nxa5 { [%emt 0:00:09.538] } 14. Nxe5 { [%emt 0:00:06.236] } 14... Rdf8 { [%emt 0:00:56.941] } 15. dxc5 { [%emt 0:00:07.443] } 15... Nxc4 { [%emt 0:02:24.213] } 16. Nxc4 { [%emt 0:00:08.604] } 16... Rxf2 { [%emt 0:01:40.839] } 17. Nd6+ { [%emt 0:00:07.037] } 17... Kb8 { [%emt 0:00:24.758] } 18. Rxf2 { [%emt 0:00:04.613] } 18... Kc7 { [%emt 0:00:00.347] } 19. Qd4 { [%emt 0:00:06.65] } 19... Nf5 { [%emt 0:01:27.389] } 20. Qe5 { [%emt 0:00:09.372] } 20... Nxd6 { [%emt 0:00:00.263] } 21. cxd6+ { [%emt 0:00:05.492] } 21... Kb8 { [%emt 0:00:24.703] } 22. Qxg7 { [%emt 0:00:07.647] } 22... Rd8 { [%emt 0:01:15.464] } 23. Qxd7 { [%emt 0:00:08.847] } 23... Rxd7 { [%emt 0:00:00.297] } 24. Rf8+ { [%emt 0:00:05.382] } 24... Rd8 { [%emt 0:00:01.023] } 25. Rxd8# { [%emt 0:00:04.914] } 1-0
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Ergo 1.0"]
+[Black "Gemini 4 Carbon"]
+[Result "0-1"]
+[Opening "French Winawer"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:06.641] } 9... Bd7 { [%emt 0:00:10.259] } 10. Bb5 { [%emt 0:02:12.886] } 10... Qc7 { [%emt 0:00:15.929] } 11. O-O { [%emt 0:00:50.059] } 11... b6 { [%emt 0:00:26.11] } 12. Qe2 { [%emt 0:00:27.635] } 12... h6 { [%emt 0:00:20.752] } 13. c4 { [%emt 0:02:05.263] } 13... O-O { [%emt 0:00:22.734] } 0-1
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Gemini 4 Carbon"]
+[Black "Ergo 1.0"]
+[Result "1-0"]
+[Opening "French Winawer"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:17.69] } 1-0
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "GPT-6.3 Astra"]
+[Black "Claude Opus 5.6"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:05.052] } 9... Bd7 { [%emt 0:00:01.426] } 10. Bb5 { [%emt 0:00:07.513] } 10... a6 { [%emt 0:00:10.855] } 11. Bd3 { [%emt 0:00:09.266] } 11... c4 { [%emt 0:00:05.083] } 12. Be2 { [%emt 0:00:03.825] } 12... f6 { [%emt 0:00:01.655] } 13. exf6 { [%emt 0:00:08.23] } 13... gxf6 { [%emt 0:00:01.33] } 14. O-O { [%emt 0:00:04.555] } 14... O-O-O { [%emt 0:00:01.347] } 15. Qb1 { [%emt 0:00:05.884] } 15... Rdg8 { [%emt 0:00:06.962] } 16. Qb2 { [%emt 0:00:06.252] } 16... e5 { [%emt 0:00:11.646] } 17. Rfb1 { [%emt 0:00:09.887] } 17... Qc7 { [%emt 0:00:10.454] } 18. Qb6 { [%emt 0:00:23.437] } 18... Bh3 { [%emt 0:00:09.64] } 19. g3 { [%emt 0:00:07.095] } 19... Nf5 { [%emt 0:00:14.4] } 20. Qc5 { [%emt 0:00:14.943] } 20... Nxg3 { [%emt 0:00:21.29] } 21. fxg3 { [%emt 0:00:19.864] } 21... Rxg3+ { [%emt 0:00:27.851] } 22. hxg3 { [%emt 0:00:06.696] } 22... Rg8 { [%emt 0:00:17.469] } 23. Kh2 { [%emt 0:00:07.474] } 23... e4 { [%emt 0:00:17.102] } 24. Bf4 { [%emt 0:00:07.791] } 24... Qd7 { [%emt 0:00:21.503] } 25. Qd6 { [%emt 0:00:14.368] } 25... exf3 { [%emt 0:00:19.798] } 26. Qxd7+ { [%emt 0:00:07.939] } 26... Kxd7 { [%emt 0:00:13.391] } 27. Rxb7+ { [%emt 0:00:08.125] } 27... Ke6 { [%emt 0:00:14.093] } 28. Bxf3 { [%emt 0:00:06.45] } 28... Bf5 { [%emt 0:00:08.466] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Claude Opus 5.6"]
+[Black "GPT-6.3 Astra"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:01.235] } 9... c4 { [%emt 0:00:06.816] } 10. Be2 { [%emt 0:00:01.243] } 10... Bd7 { [%emt 0:00:04.375] } 11. O-O { [%emt 0:00:01.358] } 11... O-O-O { [%emt 0:00:08.951] } 12. Ng5 { [%emt 0:00:00.986] } 12... Rdf8 { [%emt 0:00:06.975] } 13. Bg4 { [%emt 0:00:06.607] } 13... h6 { [%emt 0:00:06.527] } 14. Nh3 { [%emt 0:00:09.33] } 14... g5 { [%emt 0:00:06.879] } 15. f4 { [%emt 0:00:11.501] } 15... gxf4 { [%emt 0:00:10.381] } 16. Nxf4 { [%emt 0:00:06.779] } 16... Rfg8 { [%emt 0:00:12.502] } 17. Bh5 { [%emt 0:00:11.865] } 17... Nf5 { [%emt 0:00:05.144] } 18. Bxf7 { [%emt 0:00:10.147] } 18... Rg7 { [%emt 0:00:06.246] } 19. Bxe6 { [%emt 0:00:21.809] } 19... Bxe6 { [%emt 0:00:04.964] } 20. Nxe6 { [%emt 0:00:06.708] } 20... Rg6 { [%emt 0:00:06.861] } 21. Rxf5 { [%emt 0:00:17.201] } 21... Rxe6 { [%emt 0:00:03.491] } 22. Qf3 { [%emt 0:00:10.219] } 22... Rg8 { [%emt 0:00:19.372] } 23. Rf6 { [%emt 0:00:11.699] } 23... Rxf6 { [%emt 0:00:15.898] } 24. exf6 { [%emt 0:00:11.382] } 24... Qc7 { [%emt 0:00:10.202] } 25. Qxd5 { [%emt 0:00:11.617] } 25... Qf7 { [%emt 0:00:07.27] } 26. Qxf7 { [%emt 0:00:04.914] } 26... Rd8 { [%emt 0:00:03.697] } 27. Bf4 { [%emt 0:00:10.594] } 27... Rd7 { [%emt 0:00:06.103] } 28. Qe8+ { [%emt 0:00:11.365] } 28... Nd8 { [%emt 0:00:08.623] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "GPT-6.3 Astra"]
+[Black "Gemini 4 Carbon"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:03.732] } 9... Bd7 { [%emt 0:00:07.67] } 10. Bb5 { [%emt 0:00:04.357] } 10... Nxe5 { [%emt 0:00:25.907] } 11. Nxe5 { [%emt 0:00:06.808] } 11... Bxb5 { [%emt 0:00:41.421] } 12. axb5 { [%emt 0:00:05.583] } 12... Qxb5 { [%emt 0:00:15.57] } 13. Nd3 { [%emt 0:00:03.993] } 13... cxd4 { [%emt 0:00:23.551] } 14. cxd4 { [%emt 0:00:04.607] } 14... O-O { [%emt 0:00:03.948] } 15. O-O { [%emt 0:00:06.558] } 15... Nf5 { [%emt 0:00:14.784] } 16. Rb1 { [%emt 0:00:10.253] } 16... Qc6 { [%emt 0:00:13.401] } 17. Ne5 { [%emt 0:00:06.453] } 17... Qc7 { [%emt 0:00:24.939] } 18. Bf4 { [%emt 0:00:08.642] } 18... Qe7 { [%emt 0:00:27.817] } 19. Qd3 { [%emt 0:00:09.524] } 19... Rfc8 { [%emt 0:00:18.463] } 20. g4 { [%emt 0:00:14.438] } 20... Nd6 { [%emt 0:00:13.917] } 21. c3 { [%emt 0:00:13.58] } 21... Nc4 { [%emt 0:00:08.088] } 22. Qg3 { [%emt 0:00:15.1] } 22... b6 { [%emt 0:00:23.55] } 23. g5 { [%emt 0:00:08.07] } 23... Nxe5 { [%emt 0:00:03.055] } 24. Bxe5 { [%emt 0:00:03.548] } 24... Rxc3 { [%emt 0:00:02.826] } 25. Qxc3 { [%emt 0:00:02.547] } 25... Qxg5+ { [%emt 0:00:32.357] } 26. Qg3 { [%emt 0:00:05.017] } 26... Qg6 { [%emt 0:00:18.535] } 27. Qxg6 { [%emt 0:00:01.995] } 27... hxg6 { [%emt 0:00:10.392] } 28. Rfc1 { [%emt 0:00:04.789] } 28... Rc8 { [%emt 0:00:06.236] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "Gemini 4 Carbon"]
+[Black "GPT-6.3 Astra"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:08.64] } 9... c4 { [%emt 0:00:05.061] } 10. g3 { [%emt 0:00:13.086] } 10... Bd7 { [%emt 0:00:05.592] } 11. Bh3 { [%emt 0:00:20.821] } 11... O-O-O { [%emt 0:00:11.503] } 12. Ng5 { [%emt 0:00:23.435] } 12... Rdf8 { [%emt 0:00:04.959] } 13. O-O { [%emt 0:00:21.196] } 13... h6 { [%emt 0:00:04.812] } 14. Nf3 { [%emt 0:00:06.134] } 14... g5 { [%emt 0:00:04.472] } 15. Bg2 { [%emt 0:00:37.124] } 15... g4 { [%emt 0:00:06.528] } 16. Nh4 { [%emt 0:00:34.433] } 16... h5 { [%emt 0:00:03.697] } 17. f3 { [%emt 0:00:15.48] } 17... gxf3 { [%emt 0:00:05.897] } 18. Bxf3 { [%emt 0:00:11.258] } 18... Ng6 { [%emt 0:00:08.19] } 19. Ng2 { [%emt 0:00:03.837] } 19... h4 { [%emt 0:00:06.423] } 20. g4 { [%emt 0:00:04.001] } 20... h3 { [%emt 0:00:09.027] } 21. Ne3 { [%emt 0:00:26.401] } 21... Nh4 { [%emt 0:00:13.72] } 22. Bh1 { [%emt 0:00:04.355] } 22... Rfg8 { [%emt 0:00:08.907] } 23. Rxf7 { [%emt 0:00:38.372] } 23... Nf3+ { [%emt 0:00:15.842] } 24. Bxf3 { [%emt 0:00:18.171] } 24... Nxd4 { [%emt 0:00:13.934] } 25. cxd4 { [%emt 0:00:15.461] } 25... c3 { [%emt 0:00:09.113] } 26. Bxc3 { [%emt 0:00:37.946] } 26... Qxc3 { [%emt 0:00:03.753] } 27. Qe1 { [%emt 0:00:46.312] } 27... Qxd4 { [%emt 0:00:05.302] } 28. Rd1 { [%emt 0:00:49.581] } 28... Qxe5 { [%emt 0:00:08.692] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "11"]
+[White "Claude Opus 5.6"]
+[Black "Gemini 4 Carbon"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:01.256] } 9... Bd7 { [%emt 0:00:23.683] } 10. Be2 { [%emt 0:00:01.118] } 10... c4 { [%emt 0:00:29.601] } 11. O-O { [%emt 0:00:01.289] } 11... f6 { [%emt 0:00:10.906] } 12. Re1 { [%emt 0:00:01.538] } 12... O-O-O { [%emt 0:00:36.85] } 13. Bf1 { [%emt 0:00:01.473] } 13... Ng6 { [%emt 0:00:25.658] } 14. g3 { [%emt 0:00:09.805] } 14... fxe5 { [%emt 0:02:27.96] } 15. dxe5 { [%emt 0:00:08.412] } 15... Rhf8 { [%emt 0:00:22.133] } 16. Bg2 { [%emt 0:00:13.851] } 16... Qc7 { [%emt 0:00:36.35] } 17. Bg5 { [%emt 0:00:01.245] } 17... Rde8 { [%emt 0:00:16.674] } 18. Qd2 { [%emt 0:00:13.311] } 18... Ncxe5 { [%emt 0:00:57.443] } 19. Nxe5 { [%emt 0:00:10.077] } 19... Nxe5 { [%emt 0:00:11.891] } 20. Bf4 { [%emt 0:00:11.31] } 20... Rxf4 { [%emt 0:00:05.033] } 21. Qxf4 { [%emt 0:00:11.143] } 21... Nc6 { [%emt 0:01:03.178] } 22. Qf7 { [%emt 0:00:10.341] } 22... Re7 { [%emt 0:01:57.755] } 23. Qg8+ { [%emt 0:00:10.239] } 23... Qd8 { [%emt 0:00:11.468] } 24. Qxh7 { [%emt 0:00:09.067] } 24... g5 { [%emt 0:00:05.063] } 25. Qh6 { [%emt 0:00:10.546] } 25... Qg8 { [%emt 0:00:21.4] } 26. h4 { [%emt 0:00:12.16] } 26... Rh7 { [%emt 0:00:03.552] } 27. Qxg5 { [%emt 0:00:07.121] } 27... Rg7 { [%emt 0:00:20.581] } 28. Qf4 { [%emt 0:00:13.925] } 28... Rf7 { [%emt 0:00:34.272] } 1/2-1/2
+
+[Event "Semifinalist league"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "12"]
+[White "Gemini 4 Carbon"]
+[Black "Claude Opus 5.6"]
+[Result "1/2-1/2"]
+[Opening "French Winawer"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. e5 c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. a4 Nbc6 8. Nf3 Qa5 9. Bd2 { [%emt 0:00:14.26] } 9... Bd7 { [%emt 0:00:01.324] } 10. Be2 { [%emt 0:00:18.987] } 10... f6 { [%emt 0:00:01.48] } 11. O-O { [%emt 0:00:20.493] } 11... fxe5 { [%emt 0:00:01.828] } 12. Nxe5 { [%emt 0:00:14.084] } 12... Nxe5 { [%emt 0:00:05.024] } 13. dxe5 { [%emt 0:00:14.643] } 13... O-O { [%emt 0:00:05.581] } 14. c4 { [%emt 0:00:21.552] } 14... Qc7 { [%emt 0:00:06.561] } 15. f4 { [%emt 0:00:24.875] } 15... d4 { [%emt 0:00:05.732] } 16. Bd3 { [%emt 0:00:02.825] } 16... Bc6 { [%emt 0:00:10.998] } 17. Qh5 { [%emt 0:00:03.186] } 17... Nf5 { [%emt 0:00:10.95] } 18. g4 { [%emt 0:00:22.655] } 18... g6 { [%emt 0:00:13.932] } 19. Qh3 { [%emt 0:00:31.498] } 19... Ng7 { [%emt 0:00:17.262] } 20. a5 { [%emt 0:00:36.162] } 20... Rae8 { [%emt 0:00:14.016] } 21. Rae1 { [%emt 0:00:14.701] } 21... h5 { [%emt 0:00:11.604] } 22. Bxg6 { [%emt 0:00:05.508] } 22... Re7 { [%emt 0:00:14.693] } 23. gxh5 { [%emt 0:00:04.521] } 23... Nf5 { [%emt 0:00:09.189] } 24. Kf2 { [%emt 0:00:04.642] } 24... Rg7 { [%emt 0:00:15.563] } 25. Rg1 { [%emt 0:00:03.13] } 25... Qe7 { [%emt 0:00:22.984] } 26. h6 { [%emt 0:00:14.539] } 26... Rxg6 { [%emt 0:00:20.069] } 27. Rxg6+ { [%emt 0:00:19.541] } 27... Kh7 { [%emt 0:00:13.046] } 28. Rg7+ { [%emt 0:00:21.292] } 28... Nxg7 { [%emt 0:00:09.318] } 1/2-1/2
+
+[Event "play-open"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Kimi K3.2 Flash"]
+[Black "Step 5"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:00.582] } 9... Bxb3 { [%emt 0:00:00.65] } 10. axb3 { [%emt 0:00:01.229] } 10... Nc6 { [%emt 0:00:00.39] } 11. O-O-O { [%emt 0:00:01.25] } 11... Nb4 { [%emt 0:00:02.347] } 12. Qd4 { [%emt 0:00:05.595] } 12... Nxc2 { [%emt 0:00:00.34] } 13. Qxd6 { [%emt 0:00:03.43] } 13... O-O { [%emt 0:00:00.511] } 0-1
+
+[Event "play-open"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Step 5"]
+[Black "Kimi K3.2 Flash"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "forfeit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nb5 { [%emt 0:00:00.269] } 9... Nbd7 { [%emt 0:00:00.669] } 10. Nxd6+ { [%emt 0:00:00.518] } 10... Bxd6 { [%emt 0:00:03.938] } 11. Qd2 { [%emt 0:00:04.262] } 11... O-O { [%emt 0:00:01.316] } 0-1
+
+[Event "play-legal"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Kimi K3.2 Flash"]
+[Black "Step 5"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 { [%emt 0:00:00.743] } 9... Nc6 { [%emt 0:00:00.648] } 10. O-O-O { [%emt 0:00:00.512] } 10... Qa5 { [%emt 0:00:00.89] } 11. Qd5 { [%emt 0:00:01.01] } 11... Qxc3 { [%emt 0:00:00.204] } 12. bxc3 { [%emt 0:00:00.895] } 12... Bxd5 { [%emt 0:00:00.199] } 13. exd5 { [%emt 0:00:01.485] } 13... e4 { [%emt 0:00:00.232] } 14. dxc6 { [%emt 0:00:01.28] } 14... Nd5 { [%emt 0:00:00.246] } 15. Nd4 { [%emt 0:00:00.982] } 15... Nxe3 { [%emt 0:00:00.281] } 16. cxb7 { [%emt 0:00:01.309] } 16... Nxd1 { [%emt 0:00:00.22] } 17. b8=Q+ { [%emt 0:00:00.89] } 17... Rxb8 { [%emt 0:00:00.215] } 18. fxe4 { [%emt 0:00:00.947] } 18... Nb2 { [%emt 0:00:00.21] } 19. Ne6 { [%emt 0:00:01.236] } 19... fxe6 { [%emt 0:00:00.22] } 20. Bb5+ { [%emt 0:00:01.219] } 20... Rxb5 { [%emt 0:00:00.206] } 21. Kb1 { [%emt 0:00:02.005] } 21... Nd1+ { [%emt 0:00:00.218] } 22. Kc1 { [%emt 0:00:01.387] } 22... Nb2 { [%emt 0:00:00.233] } 23. Rd1 { [%emt 0:00:01.033] } 23... Nxd1 { [%emt 0:00:00.166] } 24. Kxd1 { [%emt 0:00:01.007] } 24... Rb1+ { [%emt 0:00:00.568] } 25. Kd2 { [%emt 0:00:01.02] } 25... Rb2 { [%emt 0:00:00.46] } 26. e5 { [%emt 0:00:00.729] } 26... dxe5 { [%emt 0:00:00.622] } 27. Ke3 { [%emt 0:00:01.367] } 27... Bb4 { [%emt 0:00:00.181] } 28. cxb4 { [%emt 0:00:00.987] } 28... e4 { [%emt 0:00:00.197] } 29. Kf4 { [%emt 0:00:01.124] } 29... Rb1 { [%emt 0:00:00.227] } 30. Kxe4 { [%emt 0:00:01.131] } 30... Rb2 { [%emt 0:00:00.557] } 31. c4 { [%emt 0:00:01.377] } 31... Rb1 { [%emt 0:00:02.408] } 32. Kf3 { [%emt 0:00:01.104] } 32... Rb2 { [%emt 0:00:00.484] } 33. Kg4 { [%emt 0:00:01.042] } 33... Rb1 { [%emt 0:00:00.655] } 34. Kf4 { [%emt 0:00:01.012] } 34... Rb2 { [%emt 0:00:00.464] } 35. Kg4 { [%emt 0:00:01.418] } 35... Rb1 { [%emt 0:00:00.5] } 36. c5 { [%emt 0:00:01.113] } 36... Rb2 { [%emt 0:00:00.251] } 37. c6 { [%emt 0:00:01.014] } 37... Kf7 { [%emt 0:00:00.306] } 38. c7 { [%emt 0:00:00.615] } 38... Rb1 { [%emt 0:00:00.58] } 39. c8=Q { [%emt 0:00:00.781] } 39... Rd1 { [%emt 0:00:00.202] } 40. Qd7+ { [%emt 0:00:02.946] } 40... Rxd7 { [%emt 0:00:00.205] } 41. b5 { [%emt 0:00:00.81] } 41... Rd1 { [%emt 0:00:00.544] } 42. b6 { [%emt 0:00:00.873] } 42... Ra8 { [%emt 0:00:00.197] } 43. b7 { [%emt 0:00:01.121] } 43... Rd7 { [%emt 0:00:00.21] } 44. b8=Q { [%emt 0:00:00.835] } 44... Rxb8 { [%emt 0:00:00.733] } 45. Kh3 { [%emt 0:00:01.228] } 45... Rb1 { [%emt 0:00:00.213] } 46. g3 { [%emt 0:00:01.635] } 46... Rdd1 { [%emt 0:00:00.204] } 47. g4 { [%emt 0:00:01.3] } 47... Rb2 { [%emt 0:00:00.196] } 48. Kg3 { [%emt 0:00:01.349] } 48... Rd7 { [%emt 0:00:00.223] } 1/2-1/2
+
+[Event "play-legal"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Step 5"]
+[Black "Kimi K3.2 Flash"]
+[Result "1-0"]
+[Opening "Sicilian Najdorf"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd5 { [%emt 0:00:00.878] } 9... Bxd5 { [%emt 0:00:01.085] } 10. exd5 { [%emt 0:00:02.647] } 10... Nxd5 { [%emt 0:00:00.861] } 11. Bc5 { [%emt 0:00:00.452] } 11... dxc5 { [%emt 0:00:00.654] } 12. Bxa6 { [%emt 0:00:00.173] } 12... bxa6 { [%emt 0:00:00.485] } 13. Qxd5 { [%emt 0:00:00.233] } 13... Qxd5 { [%emt 0:00:00.892] } 14. O-O { [%emt 0:00:10.681] } 14... Qxb3 { [%emt 0:00:01.036] } 15. cxb3 { [%emt 0:00:00.171] } 15... O-O { [%emt 0:00:01.154] } 16. Rfb1 { [%emt 0:00:00.243] } 16... Nc6 { [%emt 0:00:01.496] } 17. f4 { [%emt 0:00:00.259] } 17... exf4 { [%emt 0:00:00.984] } 18. Re1 { [%emt 0:00:00.216] } 18... Nd4 { [%emt 0:00:00.843] } 19. Rxe7 { [%emt 0:00:00.491] } 19... Ne2+ { [%emt 0:00:01.256] } 20. Rxe2 { [%emt 0:00:00.176] } 20... c4 { [%emt 0:00:00.756] } 21. Re7 { [%emt 0:00:00.282] } 21... cxb3 { [%emt 0:00:01.072] } 22. Re8 { [%emt 0:00:00.196] } 22... f3 { [%emt 0:00:00.915] } 23. Re7 { [%emt 0:00:00.169] } 23... bxa2 { [%emt 0:00:01.246] } 24. Re8 { [%emt 0:00:01.107] } 24... Rfxe8 { [%emt 0:00:00.924] } 25. b3 { [%emt 0:00:00.508] } 25... fxg2 { [%emt 0:00:01.225] } 26. Rxa2 { [%emt 0:00:00.503] } 26... Re1+ { [%emt 0:00:00.801] } 27. Kxg2 { [%emt 0:00:00.233] } 27... Re4 { [%emt 0:00:01.022] } 28. Ra1 { [%emt 0:00:00.209] } 28... Re2+ { [%emt 0:00:00.856] } 29. Kf1 { [%emt 0:00:00.282] } 29... Ra2 { [%emt 0:00:01.138] } 30. Rxa2 { [%emt 0:00:00.218] } 30... Ra7 { [%emt 0:00:00.897] } 31. Kf2 { [%emt 0:00:00.285] } 31... Rc7 { [%emt 0:00:01.508] } 32. Ra1 { [%emt 0:00:00.456] } 32... Rc1 { [%emt 0:00:02.003] } 33. Rxc1 { [%emt 0:00:00.34] } 33... a5 { [%emt 0:00:01.078] } 34. Rc8# { [%emt 0:00:00.215] } 1-0
+
+[Event "play-five"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Kimi K3.2 Flash"]
+[Black "Step 5"]
+[Result "1/2-1/2"]
+[Opening "Sicilian Najdorf"]
+[Termination "ply_limit"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Nd5 { [%emt 0:00:00.732] } 9... Bxd5 { [%emt 0:00:00.628] } 10. exd5 { [%emt 0:00:00.991] } 10... O-O { [%emt 0:00:00.207] } 11. c4 { [%emt 0:00:00.586] } 11... Nbd7 { [%emt 0:00:00.187] } 12. Bd3 { [%emt 0:00:00.484] } 12... b5 { [%emt 0:00:00.376] } 13. cxb5 { [%emt 0:00:00.511] } 13... Nxd5 { [%emt 0:00:00.17] } 14. Bxh7+ { [%emt 0:00:01.744] } 14... Kxh7 { [%emt 0:00:00.509] } 15. Qxd5 { [%emt 0:00:01.005] } 15... Nf6 { [%emt 0:00:00.257] } 16. Qb7 { [%emt 0:00:00.502] } 16... Rb8 { [%emt 0:00:00.503] } 17. Qa7 { [%emt 0:00:01.389] } 17... axb5 { [%emt 0:00:00.263] } 18. Bg5 { [%emt 0:00:01.447] } 18... Nd5 { [%emt 0:00:00.203] } 19. Bxe7 { [%emt 0:00:01.157] } 19... Qxe7 { [%emt 0:00:00.259] } 20. Qxe7 { [%emt 0:00:00.967] } 20... Nxe7 { [%emt 0:00:00.194] } 21. O-O { [%emt 0:00:00.846] } 21... Rfd8 { [%emt 0:00:11.055] } 22. f4 { [%emt 0:00:00.934] } 22... e4 { [%emt 0:00:00.193] } 23. Nd4 { [%emt 0:00:01.351] } 23... Rdc8 { [%emt 0:00:00.339] } 24. Rfd1 { [%emt 0:00:01.663] } 24... Rc4 { [%emt 0:00:00.547] } 25. Rac1 { [%emt 0:00:01.288] } 25... Nd5 { [%emt 0:00:00.225] } 26. Rxc4 { [%emt 0:00:00.976] } 26... Ne3 { [%emt 0:00:00.186] } 27. Rc3 { [%emt 0:00:01.054] } 27... Nxd1 { [%emt 0:00:00.51] } 28. Rc7 { [%emt 0:00:01.303] } 28... b4 { [%emt 0:00:00.654] } 29. Rc2 { [%emt 0:00:00.955] } 29... Rb6 { [%emt 0:00:00.513] } 30. Rc6 { [%emt 0:00:01.245] } 30... Nxb2 { [%emt 0:00:00.187] } 31. Rxb6 { [%emt 0:00:00.929] } 31... e3 { [%emt 0:00:00.664] } 32. Rb8 { [%emt 0:00:02.631] } 32... Nd3 { [%emt 0:00:00.587] } 33. Ne2 { [%emt 0:00:01.167] } 33... d5 { [%emt 0:00:00.487] } 34. Re8 { [%emt 0:00:01.465] } 34... Nf2 { [%emt 0:00:00.468] } 35. Rxe3 { [%emt 0:00:00.739] } 35... Nd1 { [%emt 0:00:10.606] } 36. Rf3 { [%emt 0:00:00.755] } 36... Nc3 { [%emt 0:00:00.513] } 37. Rxc3 { [%emt 0:00:01.054] } 37... bxc3 { [%emt 0:00:00.2] } 38. Nxc3 { [%emt 0:00:00.838] } 38... d4 { [%emt 0:00:00.538] } 39. Ne2 { [%emt 0:00:01.405] } 39... d3 { [%emt 0:00:00.583] } 40. Nc3 { [%emt 0:00:00.488] } 40... d2 { [%emt 0:00:00.686] } 41. Nd1 { [%emt 0:00:00.914] } 41... f5 { [%emt 0:00:00.305] } 42. Kf2 { [%emt 0:00:01.205] } 42... Kg8 { [%emt 0:00:00.476] } 43. Ke3 { [%emt 0:00:01.425] } 43... Kf7 { [%emt 0:00:00.482] } 44. Kxd2 { [%emt 0:00:01.11] } 44... g6 { [%emt 0:00:00.458] } 45. Ne3 { [%emt 0:00:01.147] } 45... Ke6 { [%emt 0:00:00.195] } 46. Nc4 { [%emt 0:00:01.088] } 46... Kd5 { [%emt 0:00:00.494] } 47. Kd3 { [%emt 0:00:01.408] } 47... Kc6 { [%emt 0:00:00.612] } 48. Ne5+ { [%emt 0:00:01.302] } 48... Kb6 { [%emt 0:00:00.614] } 1/2-1/2
+
+[Event "play-five"]
+[Site "?"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Step 5"]
+[Black "Kimi K3.2 Flash"]
+[Result "0-1"]
+[Opening "Sicilian Najdorf"]
+[Termination "checkmate"]
+[TimeControl "-"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Be2 { [%emt 0:00:00.363] } 9... O-O { [%emt 0:00:00.576] } 10. Nd5 { [%emt 0:00:00.547] } 10... Nxd5 { [%emt 0:00:00.546] } 11. Bc1 { [%emt 0:00:10.696] } 11... Nf4 { [%emt 0:00:01.685] } 12. O-O { [%emt 0:00:00.178] } 12... Nxe2+ { [%emt 0:00:00.93] } 13. Kf2 { [%emt 0:00:00.213] } 13... Nf4 { [%emt 0:00:01.512] } 14. Be3 { [%emt 0:00:00.483] } 14... Bg5 { [%emt 0:00:01.36] } 15. Bxf4 { [%emt 0:00:00.367] } 15... Bxf4 { [%emt 0:00:01.007] } 16. Qd3 { [%emt 0:00:00.27] } 16... Qh4+ { [%emt 0:00:00.901] } 17. Ke2 { [%emt 0:00:00.61] } 17... Qxh2 { [%emt 0:00:01.184] } 18. Rae1 { [%emt 0:00:00.411] } 18... Qg3 { [%emt 0:00:01.689] } 19. Na5 { [%emt 0:00:00.553] } 19... b5 { [%emt 0:00:00.971] } 20. Rf2 { [%emt 0:00:00.182] } 20... h6 { [%emt 0:00:01.158] } 21. Qxd6 { [%emt 0:00:00.193] } 21... Qg5 { [%emt 0:00:01.441] } 22. g3 { [%emt 0:00:00.536] } 22... Be3 { [%emt 0:00:01.151] } 23. Rh2 { [%emt 0:00:00.216] } 23... Qxg3 { [%emt 0:00:00.922] } 24. Rg2 { [%emt 0:00:00.251] } 24... Qxg2+ { [%emt 0:00:02.044] } 25. Kxe3 { [%emt 0:00:00.193] } 25... Qg3 { [%emt 0:00:01.414] } 26. Rd1 { [%emt 0:00:00.208] } 26... Qg5+ { [%emt 0:00:01.249] } 27. Kd3 { [%emt 0:00:02.635] } 27... Qg3 { [%emt 0:00:01.573] } 28. Qxf8+ { [%emt 0:00:00.298] } 28... Kxf8 { [%emt 0:00:01.517] } 29. Ke2 { [%emt 0:00:00.212] } 29... Qg2+ { [%emt 0:00:00.767] } 30. Ke3 { [%emt 0:00:00.235] } 30... Qxc2 { [%emt 0:00:01.345] } 31. Rd8+ { [%emt 0:00:00.283] } 31... Ke7 { [%emt 0:00:00.847] } 32. Rd2 { [%emt 0:00:00.543] } 32... Qc5+ { [%emt 0:00:00.972] } 33. Kd3 { [%emt 0:00:00.171] } 33... Qd4+ { [%emt 0:00:01.017] } 34. Kc2 { [%emt 0:00:00.224] } 34... Qxd2+ { [%emt 0:00:01.049] } 35. Kxd2 { [%emt 0:00:00.164] } 35... Bxa2 { [%emt 0:00:00.976] } 36. Kc3 { [%emt 0:00:00.178] } 36... Kd6 { [%emt 0:00:00.995] } 37. Nb7+ { [%emt 0:00:07.463] } 37... Ke7 { [%emt 0:00:01.761] } 38. Nc5 { [%emt 0:00:08.463] } 38... Kd6 { [%emt 0:00:01.097] } 39. Nb7+ { [%emt 0:00:00.79] } 39... Ke6 { [%emt 0:00:00.919] } 40. Nc5+ { [%emt 0:00:01.435] } 40... Kd6 { [%emt 0:00:00.907] } 41. Nb7+ { [%emt 0:00:00.524] } 41... Ke7 { [%emt 0:00:01.948] } 42. Nc5 { [%emt 0:00:00.254] } 42... Nc6 { [%emt 0:00:01.664] } 43. Nd3 { [%emt 0:00:00.295] } 43... Be6 { [%emt 0:00:00.684] } 44. Kd2 { [%emt 0:00:00.285] } 44... Rc8 { [%emt 0:00:01.739] } 45. Nc5 { [%emt 0:00:00.181] } 45... Nd4 { [%emt 0:00:01.1] } 46. Nd3 { [%emt 0:00:00.729] } 46... Rc2+ { [%emt 0:00:00.903] } 47. Ke3 { [%emt 0:00:00.38] } 47... Re2# { [%emt 0:00:00.492] } 0-1

@@ -3,19 +3,50 @@
 import asyncio
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import chess
+import chess.pgn
 import httpx
 import provider
 import pytest
 from modes import MODE, ModeClient, positions, tasks
-from protocol import LIMIT, field, resolve, rules_for
+from protocol import HERE, LIMIT, field, resolve, rules_for
 from provider import LegalClient, Session, decode
 from run import game_at
 
 from chess_eval.config import schedule
 from chess_eval.game import Game, replay
 from chess_eval.gateway import UnavailableError, prompt
+from chess_eval.tournament import Manifest
+
+
+def test_published_games_match_replays():
+    matches = [f"r{r}-m{m}" for r in range(1, 5) for m in range(1, (16 >> r) + 1)]
+    count = 0
+    with (
+        ZipFile(HERE / "replays.zip") as bundle,
+        (HERE / "games.pgn").open(encoding="utf-8") as pgn,
+    ):
+        index = bundle.read("results/knockout/index.html").decode()
+        for event in [*matches, "league", "play-open", "play-legal", "play-five"]:
+            root = f"results/knockout/{event}"
+            assert f'href="{event}/index.html"' in index
+            assert bundle.read(f"{root}/index.html")
+            rules = Manifest.model_validate_json(bundle.read(f"{root}/manifest.json")).rules
+            for fixture in schedule(rules):
+                record = bundle.read(f"{root}/game-{fixture.number:04}.json")
+                game = Game.model_validate_json(record)
+                board = replay(rules, fixture, game)
+                parsed = chess.pgn.read_game(pgn)
+                assert parsed and not parsed.errors
+                assert parsed.headers["White"] == fixture.white
+                assert parsed.headers["Black"] == fixture.black
+                assert parsed.headers["Result"] == game.result
+                assert list(parsed.mainline_moves()) == board.move_stack
+                count += 1
+        assert count == 48
+        assert chess.pgn.read_game(pgn) is None
 
 
 def test_protocol():

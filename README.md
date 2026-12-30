@@ -4,9 +4,25 @@ Benchmark language models in color-balanced chess tournaments. Play through one 
 
 ## Knockout study
 
-[What advances a language model in a chess knockout?](studies/knockout/paper/main.pdf) reports the 16-model cup, a four-player points league and two experiments with move lists. The [LaTeX source](studies/knockout/paper/main.tex), [bibliography](studies/knockout/paper/refs.bib), [field](studies/knockout/field.json) and [fixed positions](studies/knockout/positions.json) accompany the study.
+[Read the paper (PDF)](studies/knockout/paper/main.pdf) · [Download replays and data (ZIP)](studies/knockout/replays.zip?raw=true) · [All 48 games (PGN)](studies/knockout/games.pgn?raw=true)
 
-Open `results/knockout/index.html` in the extracted study bundle to replay the games. Each knockout match reverses colors. Games still in progress after 40 half-moves beyond the opening score a draw. Tied matches use the combined final-board expected score from Stockfish, then centipawns, then bracket order. The separate league allows tied ranks. The additional two-player experiment allows 80 half-moves and compares no list, all legal moves and up to five unranked Stockfish candidates.
+**Gemini 4 Carbon won the 16-model knockout on a Stockfish tiebreak.** Both final games reached the move cap. Half of the 30 cup games ended in forfeits after truncated replies, so the winner alone tells us little about relative chess strength.
+
+| Event | Result |
+| --- | --- |
+| Knockout, 30 games | Gemini beat GPT-6.3 Astra by 1.011 to 0.989 on the engine tiebreak. |
+| Points league, 12 games | Claude Opus 5.6, Gemini and GPT shared first place with 4/6 each. |
+| Move menus, 6 games | Kimi and Step split the no-list games. Step won the legal-list pair and Kimi won the Stockfish shortlist pair. |
+| Fixed positions, 96 trials | On 18 matched decisions across two positions, mean loss fell from 28.21 percentage points with all legal moves to 8.44 with five engine candidates. |
+
+Extract the ZIP and open `results/knockout/index.html` in a browser. Select a match to replay both colors. The archive includes the game histories, model usage, analysis tables and fixed-position responses. You can also load the PGN directly in a chess viewer.
+
+<details>
+<summary>Study design, reproduction and publication</summary>
+
+The [LaTeX source](studies/knockout/paper/main.tex), [bibliography](studies/knockout/paper/refs.bib), [field](studies/knockout/field.json) and [fixed positions](studies/knockout/positions.json) accompany the study.
+
+Each knockout match reverses colors. Games still in progress after 40 half-moves beyond the opening score a draw. Tied matches use the combined final-board expected score from Stockfish, then centipawns, then bracket order. The separate league allows tied ranks. The additional two-player experiment allows 80 half-moves and compares no list, all legal moves and up to five unranked Stockfish candidates.
 
 Run these offline checks from the project root with the extracted data and the matching Stockfish 16 binary at `stockfish/stockfish.exe`. The audit verifies its SHA-256 digest against `results/knockout/protocol.json`. The figures have an isolated uv lockfile. Compile `studies/knockout/paper/main.tex` with ops-latex using pdfLaTeX and Biber.
 
@@ -29,6 +45,10 @@ uv run --frozen python studies/knockout/modes.py prepare
 uv run --frozen --env-file .env.tournament python studies/knockout/modes.py run
 uv run --frozen --env-file .env.tournament python studies/knockout/play_modes.py
 ```
+
+The [publication workflow](.github/workflows/notify-blog.yml) validates the knockout article against the portfolio importer on pull requests to `dev` and `main`. A validated change to the paper or workflow on `main` sends `paper-updated` using the repository secret `BLOG_DISPATCH_TOKEN`. The portfolio imports [the metadata](studies/knockout/paper/meta.json), LaTeX, bibliography, figures and PDF. To retry publication, run **Publish knockout paper** from `main`.
+
+</details>
 
 ## Rapid chess study
 
