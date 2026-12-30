@@ -12,6 +12,10 @@ dependencies = [
     "python-dotenv==1.2.5",
 ]
 
+[project.urls]
+Repository = "https://github.com/mujakayadan/llm-chess-eval"
+Paper = "https://mujakayadan.com/papers/llm-chess-knockout"
+
 [project.scripts]
 chess-eval = "chess_eval.cli:main"
 
