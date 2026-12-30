@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Kimi K3.2 Flash",
+    "kind": "openrouter",
+    "model": "moonshotai/kimi-k3.2-flash",
+    "revision": "moonshotai/kimi-k3.2-flash-20261221",
+    "effort": "medium",
+    "prompt": 3e-07,
+    "completion": 1.2e-06
+  },
+  {
+    "name": "Step 5",
+    "kind": "openrouter",
+    "model": "stepfun/step-5",
+    "revision": "stepfun/step-5-20261130",
+    "effort": "medium",
+    "prompt": 1e-06,
+    "completion": 2.7e-06
+  },
+  {
+    "name": "Ergo 1.0",
+    "kind": "openrouter",
+    "model": "amazon/ergo-1.0",
+    "revision": "amazon/ergo-1.0-20261201",
+    "effort": "medium",
+    "prompt": 1e-06,
+    "completion": 3e-06
+  },
+  {
+    "name": "HY4.1 Flash",
+    "kind": "openrouter",
+    "model": "tencent/hy4.1-flash",
+    "revision": "tencent/hy4.1-flash-20261224",
+    "effort": "high",
+    "prompt": 3.5e-08,
+    "completion": 1.405e-07
+  },
+  {
+    "name": "MiniMax M4",
+    "kind": "openrouter",
+    "model": "minimax/minimax-m4",
+    "revision": "minimax/minimax-m4-20261203",
+    "effort": "medium",
+    "prompt": 8e-07,
+    "completion": 3.1e-06
+  },
+  {
+    "name": "Mistral 5 Flash",
+    "kind": "openrouter",
+    "model": "mistralai/mistral-5-flash",
+    "revision": "mistralai/mistral-5-flash-20261217",
+    "effort": "high",
+    "prompt": 8.4e-08,
+    "completion": 2.4e-07
+  },
+  {
+    "name": "GLM 5.4",
+    "kind": "openrouter",
+    "model": "z-ai/glm-5.4",
+    "revision": "z-ai/glm-5.4-20261202",
+    "effort": "high",
+    "prompt": 1.4e-06,
+    "completion": 4.4e-06
+  },
+  {
+    "name": "GPT-6.3 Astra",
+    "kind": "openrouter",
+    "model": "openai/gpt-6.3-astra",
+    "revision": "openai/gpt-6.3-astra-20261211",
+    "effort": "medium",
+    "prompt": 8e-06,
+    "completion": 4e-05
+  },
+  {
+    "name": "Claude Opus 5.6",
+    "kind": "openrouter",
+    "model": "anthropic/claude-opus-5.6",
+    "revision": "anthropic/claude-opus-5.6-20261221",
+    "effort": "medium",
+    "prompt": 4e-06,
+    "completion": 2e-05
+  },
+  {
+    "name": "Grok 4.7",
+    "kind": "openrouter",
+    "model": "x-ai/grok-4.7",
+    "revision": "x-ai/grok-4.7-20260916",
+    "effort": "medium",
+    "prompt": 2e-06,
+    "completion": 6e-06
+  },
+  {
+    "name": "MiMo V2.6 Flash",
+    "kind": "openrouter",
+    "model": "xiaomi/mimo-v2.6-flash-mopd",
+    "revision": "xiaomi/mimo-v2.6-flash-mopd-20260927",
+    "effort": "medium",
+    "prompt": 5e-07,
+    "completion": 1e-06
+  },
+  {
+    "name": "Muse Glimmer 1.5",
+    "kind": "openrouter",
+    "model": "meta/muse-glimmer-1.5",
+    "revision": "meta/muse-glimmer-1.5-20261218",
+    "effort": "medium",
+    "prompt": 3e-07,
+    "completion": 1.2e-06
+  },
+  {
+    "name": "Gemini 4 Carbon",
+    "kind": "openrouter",
+    "model": "google/gemini-4-carbon",
+    "revision": "google/gemini-4-carbon-20261110",
+    "effort": "medium",
+    "prompt": 4e-06,
+    "completion": 2e-05
+  },
+  {
+    "name": "Qwen4 Max",
+    "kind": "openrouter",
+    "model": "qwen/qwen4-max",
+    "revision": "qwen/qwen4-max-20261115",
+    "effort": "high",
+    "prompt": 1.425e-06,
+    "completion": 4.275e-06
+  },
+  {
+    "name": "Intellect 4",
+    "kind": "openrouter",
+    "model": "prime-intellect/intellect-4",
+    "revision": "prime-intellect/intellect-4-20261218",
+    "effort": "high",
+    "prompt": 1e-07,
+    "completion": 4e-07
+  },
+  {
+    "name": "DeepSeek V4.1 Flash",
+    "kind": "openrouter",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "revision": "deepseek/deepseek-v4.1-flash-20261214",
+    "effort": "high",
+    "prompt": 1.5e-08,
+    "completion": 6e-08
+  }
+]

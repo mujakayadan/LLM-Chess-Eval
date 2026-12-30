@@ -2,6 +2,34 @@
 
 Benchmark language models in color-balanced chess tournaments. Play through one OpenRouter key, run local models or compare against Stockfish and seeded bots. Each pairing plays the same opening with both colors. Inspect every move, clock and result in an offline browser viewer.
 
+## Knockout study
+
+[What advances a language model in a chess knockout?](studies/knockout/paper/main.pdf) reports the 16-model cup, a four-player points league and two experiments with move lists. The [LaTeX source](studies/knockout/paper/main.tex), [bibliography](studies/knockout/paper/refs.bib), [field](studies/knockout/field.json) and [fixed positions](studies/knockout/positions.json) accompany the study.
+
+Open `results/knockout/index.html` in the extracted study bundle to replay the games. Each knockout match reverses colors. Games still in progress after 40 half-moves beyond the opening score a draw. Tied matches use the combined final-board expected score from Stockfish, then centipawns, then bracket order. The separate league allows tied ranks. The additional two-player experiment allows 80 half-moves and compares no list, all legal moves and up to five unranked Stockfish candidates.
+
+Run these offline checks from the project root with the extracted data and the matching Stockfish 16 binary at `stockfish/stockfish.exe`. The audit verifies its SHA-256 digest against `results/knockout/protocol.json`. The figures have an isolated uv lockfile. Compile `studies/knockout/paper/main.tex` with ops-latex using pdfLaTeX and Biber.
+
+```sh
+uv sync --locked
+uv run --frozen python studies/knockout/audit.py
+uv run --frozen python studies/knockout/sensitivity.py
+uv run --frozen python studies/knockout/modes.py score
+uv run --frozen python studies/knockout/summarize.py
+uv run --frozen python studies/knockout/viewer.py
+uv run --locked --script studies/knockout/paper/figures/plot.py
+```
+
+For a **new paid run**, use a clean checkout with the same engine, the pinned catalog revisions and a dedicated OpenRouter key in the ignored `.env.tournament`. Run `uv run --frozen python studies/knockout/run.py check` for a catalog and engine preflight. The following commands share a $20 study limit. Run one phase at a time and check remaining funds between phases. Repeating a command resumes its records. The runner reserves estimated charges for pending requests. Set a provider-side key limit too, since charges can arrive late or exceed quoted prices.
+
+```sh
+uv run --frozen --env-file .env.tournament python studies/knockout/run.py cup
+uv run --frozen --env-file .env.tournament python studies/knockout/run.py league
+uv run --frozen python studies/knockout/modes.py prepare
+uv run --frozen --env-file .env.tournament python studies/knockout/modes.py run
+uv run --frozen --env-file .env.tournament python studies/knockout/play_modes.py
+```
+
 ## Rapid chess study
 
 [Choosing a move in rapid chess](paper/main.pdf) compares 450 played moves across six 10+5 games. All 454 replies were legal, but four arrived after the clock expired. The paper reports move quality separately from tournament points.
