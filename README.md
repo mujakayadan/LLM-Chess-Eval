@@ -4,7 +4,7 @@ Benchmark language models in color-balanced chess tournaments. Play through one 
 
 ## Knockout study
 
-[Read the paper (PDF)](studies/knockout/paper/main.pdf) · [Download replays and data (ZIP)](studies/knockout/replays.zip?raw=true) · [All 48 games (PGN)](studies/knockout/games.pgn?raw=true)
+[Read online](https://mujakayadan.com/papers/llm-chess-knockout) · [PDF](studies/knockout/paper/main.pdf) · [Download replays and data (ZIP)](studies/knockout/replays.zip?raw=true) · [All 48 games (PGN)](studies/knockout/games.pgn?raw=true)
 
 **Gemini 4 Carbon won the 16-model knockout on a Stockfish tiebreak.** Both final games reached the move cap. Half of the 30 cup games ended in forfeits after truncated replies, so the winner alone tells us little about relative chess strength.
 
